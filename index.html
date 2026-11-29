@@ -286,6 +286,16 @@ dialog p { margin-top: 9px; }
   .topbar { flex-wrap: wrap; padding-block: 8px; }
   .tabs { max-width: 100%; flex-wrap: wrap; }
 }
+.course-switch { display: inline-flex; flex: none; gap: 2px; margin-right: auto; padding: 3px; border: 1px solid var(--line); border-radius: 12px; }
+.course-switch a { display: grid; place-items: center; min-height: 40px; padding: 0 12px; border-radius: 8px; color: var(--muted); font-weight: 700; font-size: .9rem; text-decoration: none; }
+.course-switch a:hover { background: var(--accent-soft); color: var(--accent-dark); }
+.course-switch a[aria-current="page"] { background: var(--accent); color: white; }
+@media (max-width: 700px) {
+  .topbar { flex-wrap: wrap; gap: 6px; padding-block: 8px; }
+  .course-switch { margin: 0 0 0 auto; }
+  .tabs { width: 100%; }
+  .tabs button { flex: 1; }
+}
 </style>
 </head>
 <body>
@@ -296,6 +306,10 @@ dialog p { margin-top: 9px; }
       <span class="brand-mark" aria-hidden="true"><i></i></span>
       <span class="brand-text"><strong>Ôn tập HP1</strong><small>Giáo dục quốc phòng và an ninh</small></span>
     </button>
+    <nav class="course-switch" aria-label="Chuyển học phần">
+      <a href="./" aria-current="page">HP1</a>
+      <a href="hp2/">HP2</a>
+    </nav>
     <nav class="tabs" aria-label="Điều hướng chính">
       <button type="button" data-view="home">Ôn tập</button>
       <button type="button" data-view="lookup">Tra câu</button>
