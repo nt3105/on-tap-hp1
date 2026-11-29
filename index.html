@@ -310,6 +310,10 @@ dialog p { margin-top: 9px; }
 .outline-question li { display: grid; grid-template-columns: 1.5em minmax(0, 1fr); gap: 4px; padding: 5px 8px; overflow-wrap: anywhere; }
 .outline-correct { background: var(--good-soft); color: var(--good); border-radius: 6px; }
 .outline-correct small { display: inline-block; font-weight: 700; }
+.hero .hero-unit { margin-top: 12px; padding-left: 10px; border-left: 2px solid #a6f1cd; color: #dcf6e9; font-size: .93rem; line-height: 1.5; font-weight: 600; text-wrap: balance; }
+.footer { align-items: baseline; flex-wrap: wrap; }
+.site-credit { white-space: nowrap; }
+.site-credit strong { color: var(--accent-dark); }
 </style>
 </head>
 <body>
@@ -339,6 +343,7 @@ dialog p { margin-top: 9px; }
 <footer class="shell footer">
   <span>Nguồn câu hỏi và đáp án <strong>Giải đáp án HP1.docx</strong></span>
   <span id="storage-status">Tiến độ được lưu trên trình duyệt này</span>
+  <span class="site-credit">Made by <strong>ngantu3105</strong></span>
 </footer>
 
 <template id="home-template">
@@ -347,6 +352,7 @@ dialog p { margin-top: 9px; }
       <span class="hero-kicker"><span></span> GIÁO DỤC QUỐC PHÒNG VÀ AN NINH</span>
       <h1 id="home-title">Ôn tập HP1</h1>
       <p>Đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam</p>
+      <p class="hero-unit">Tiểu đội 5 – Trung đội 1 – Đại đội 7.</p>
       <span class="hero-chip"><strong data-total></strong> câu trắc nghiệm</span>
     </div>
   </section>
