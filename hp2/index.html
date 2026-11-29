@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f6fb">
+<meta name="description" content="Ôn tập 250 câu trắc nghiệm Giáo dục quốc phòng và an ninh HP2, tạo đề theo số câu và ôn lại những câu đã sai.">
+<title>Ôn tập HP2 · Giáo dục quốc phòng và an ninh</title>
+<style>
+:root {
+  color-scheme: light;
+  --background: #f5f6fb;
+  --surface: #fff;
+  --ink: #20213d;
+  --muted: #585b77;
+  --line: #e0e2ef;
+  --accent: #4239bd;
+  --accent-dark: #30279e;
+  --accent-soft: #eeecff;
+  --good: #08734e;
+  --good-soft: #e6f8ee;
+  --bad: #ac2445;
+  --bad-soft: #fff0f3;
+  --warn: #7c5718;
+  --warn-soft: #fff5dc;
+  --radius: 22px;
+  --shadow: 0 7px 26px #2a275a09, 0 1px 2px #25244305;
+  font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-width: 280px; background: var(--background); color: var(--ink); }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+button, input, summary { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #6258e6; outline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { line-height: 1.22; }
+h2 { font-size: 1.25rem; letter-spacing: -.025em; }
+small { line-height: 1.4; }
+.shell { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 3; padding: 10px 16px; color: var(--accent); background: var(--surface); border-radius: 8px; transform: translateY(-160%); }
+.skip-link:focus { transform: translateY(0); }
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { border: 0; background: transparent; display: flex; align-items: center; gap: 11px; padding: 0; text-align: left; color: var(--ink); }
+.brand-mark { display: grid; place-items: center; width: 43px; height: 43px; border-radius: 13px; background: var(--accent); box-shadow: 0 4px 10px #4031b129; color: white; }
+.brand-mark i { position: relative; width: 23px; height: 17px; }
+.brand-mark i::before, .brand-mark i::after { content: ""; position: absolute; top: 1px; width: 11px; height: 15px; border: 1.8px solid currentColor; }
+.brand-mark i::before { left: 1px; transform: skewY(12deg); border-radius: 2px 3px 0 2px; }
+.brand-mark i::after { right: 1px; transform: skewY(-12deg); border-radius: 3px 2px 2px 0; }
+.brand-text { display: grid; }
+.brand-text strong { font-size: 1rem; line-height: 1.25; letter-spacing: -.02em; }
+.brand-text small { color: var(--muted); font-size: .75rem; }
+.tabs { display: flex; gap: 3px; border: 1px solid #ebeaf4; background: #f7f7fb; border-radius: 13px; padding: 4px; }
+.tabs button { min-height: 39px; padding: 6px 13px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 9px; white-space: nowrap; background: transparent; color: var(--muted); font-weight: 650; font-size: .9rem; }
+.tabs button:hover { color: var(--accent); }
+.tabs button[aria-current="page"] { color: var(--accent-dark); background: white; box-shadow: 0 1px 5px #251e671b; }
+.tab-count { margin-left: 1px; padding: 0 6px; min-width: 19px; background: var(--bad-soft); color: var(--bad); border-radius: 9px; line-height: 19px; font-size: .7rem; text-align: center; }
+.main { padding-block: 30px 0; }
+.footer { display: flex; justify-content: space-between; gap: 14px; color: var(--muted); font-size: .81rem; padding: 22px 0 27px; }
+.footer strong { font-weight: 650; }
+.muted, .section-heading p { color: var(--muted); }
+.hero { position: relative; overflow: hidden; min-height: 253px; display: flex; align-items: center; isolation: isolate; border-radius: 25px; background: radial-gradient(ellipse at 88% 34%, #6860dd 0%, transparent 57%), linear-gradient(117deg, #292481, #3a32aa 65%, #4a41bd); color: white; padding: 34px 43px; box-shadow: 0 12px 26px #362b9d29; }
+.hero-copy { position: relative; z-index: 1; max-width: 650px; }
+.hero-kicker { display: flex; align-items: center; gap: 9px; color: #e6e4ff; font-size: .72rem; font-weight: 740; letter-spacing: .105em; }
+.hero-kicker > span { width: 8px; height: 8px; border-radius: 50%; background: #a6f1cd; box-shadow: 0 0 0 4px #a6f1cd20; }
+.hero h1 { margin: 10px 0 8px; font-size: clamp(2.5rem, 5.5vw, 4rem); line-height: 1.06; font-weight: 780; letter-spacing: -.062em; }
+.hero p { max-width: 535px; color: #f3f1ff; font-size: clamp(.92rem, 1.65vw, 1.075rem); }
+.hero-chip { display: inline-flex; align-items: center; gap: 5px; margin-top: 16px; padding: 5px 11px; border: 1px solid #ffffff45; background: #ffffff14; border-radius: 20px; font-size: .79rem; }
+.hero-graphic { position: absolute; right: 44px; top: 50%; transform: translateY(-50%); width: 315px; height: 225px; pointer-events: none; }
+.hero-orbit { position: absolute; inset: 14px 14px 13px 18px; border-radius: 50%; border: 1px solid #f1edff3b; transform: rotate(-24deg); }
+.orbit-inner { inset: 32px 32px 31px 34px; border: 1px dashed #f1edff4e; }
+.star { position: absolute; color: #d9d3ff; font-style: normal; line-height: 1; }
+.star-one { top: 22px; left: 71px; font-size: 24px; }
+.star-two { right: 29px; top: 55px; color: #d3ffe8; font-size: 19px; }
+.star-three { left: 41px; bottom: 41px; font-size: 21px; }
+.paper { position: absolute; width: 131px; height: 163px; border-radius: 13px; }
+.paper-back { top: 28px; left: 99px; transform: rotate(-17deg); background: linear-gradient(135deg, #b5adf9, #8880e3); box-shadow: 0 12px 18px #1a17535e; }
+.paper-front { top: 31px; left: 119px; transform: rotate(13deg); background: #faf9ff; padding: 21px 13px 12px; box-shadow: 0 13px 23px #1a175367; }
+.paper-clip { position: absolute; left: 41px; top: -6px; width: 48px; height: 13px; border-radius: 5px; background: #d9d3fc; }
+.paper-title, .paper-line, .paper-option b { border-radius: 4px; background: #cfcaf2; }
+.paper-title { height: 8px; width: 67px; background: #635ac8; margin-bottom: 6px; }
+.paper-line { height: 5px; width: 87px; margin-bottom: 11px; }
+.paper-option { display: flex; align-items: center; gap: 7px; height: 25px; padding: 0 7px; border: 1px solid #e8e5f5; border-radius: 5px; margin-top: 5px; }
+.paper-option i { width: 10px; height: 10px; border: 1px solid #aaa1e5; border-radius: 50%; }
+.paper-option b { width: 53px; height: 4px; }
+.paper-correct { background: #dbf8eb; border-color: #b6ecda; }
+.paper-correct i { background: #68cca5; border-color: #68cca5; }
+.paper-correct b { background: #86d6b8; }
+.hero-check { position: absolute; bottom: 28px; right: 45px; width: 53px; height: 53px; border-radius: 15px; background: #b4f3d6; box-shadow: 0 7px 15px #241b6a53; transform: rotate(-11deg); }
+.hero-check::before { content: ""; position: absolute; top: 14px; left: 20px; width: 13px; height: 21px; border: solid #116747; border-width: 0 4px 4px 0; border-radius: 1px; transform: rotate(45deg); }
+.dashboard { display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr); gap: 20px; margin-top: 21px; align-items: start; }
+.card { min-width: 0; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.setup { padding: 26px 28px; }
+.section-heading p { font-size: .91rem; margin-top: 5px; }
+.setup-group { min-width: 0; margin: 18px 0 0; padding: 0; border: 0; }
+.setup-group legend { padding: 0; margin: 0 0 8px; font-weight: 720; font-size: .91rem; }
+.presets { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
+.preset, .filter { border: 1px solid var(--line); border-radius: 10px; padding: 8px 4px; min-height: 44px; background: #fafaff; color: var(--ink); font-size: .88rem; font-weight: 690; }
+.preset:hover, .filter:hover { border-color: #a59be9; color: var(--accent-dark); }
+.preset[aria-pressed="true"], .filter[aria-pressed="true"] { border-color: #8e80eb; background: var(--accent-soft); color: var(--accent-dark); }
+.count-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 9px; font-size: .85rem; }
+.count-row label { font-weight: 630; }
+.count-field { display: flex; align-items: center; gap: 3px; padding-inline: 8px; min-height: 41px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.count-field:focus-within { border-color: var(--accent); }
+.count-field input { width: 55px; border: 0; padding: 3px 0; color: var(--ink); background: transparent; font-weight: 700; }
+.count-field > span { color: var(--muted); padding-right: 1px; }
+.count-field input:focus-visible { outline-offset: 0; }
+.range { font-size: .8rem; }
+.mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.mode-option { display: flex; align-items: flex-start; gap: 9px; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line); background: #fafaff; cursor: pointer; }
+.mode-option:has(input:checked) { border-color: #9c90ec; background: var(--accent-soft); }
+.mode-option:hover { border-color: #a59be9; }
+.mode-option input { flex: none; margin: 3px 0 0; }
+.mode-option span { display: grid; gap: 2px; }
+.mode-option strong { font-size: .9rem; }
+.mode-option small { color: var(--muted); font-size: .79rem; }
+input[type="checkbox"], input[type="radio"] { width: 17px; height: 17px; accent-color: var(--accent); }
+.setup-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; }
+.check-row { min-height: 44px; display: flex; align-items: center; gap: 7px; cursor: pointer; color: var(--muted); font-size: .87rem; }
+.check-row input { margin: 0; flex: none; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 9px 15px; border: 1px solid transparent; border-radius: 11px; font-weight: 700; font-size: .89rem; text-align: center; line-height: 1.3; }
+.button > [aria-hidden] { margin-left: 5px; font-size: 1rem; }
+.button.primary { background: var(--accent); color: white; }
+.button.primary:hover:not(:disabled) { background: var(--accent-dark); }
+.button.secondary { color: var(--accent-dark); border-color: #ddd8fa; background: #f8f7ff; }
+.button.secondary:hover:not(:disabled) { border-color: #ac9df0; background: var(--accent-soft); }
+.button:disabled { background: #f2f2f8; border-color: #e3e3ef; color: #676a83; }
+.full { width: 100%; }
+.side-stack { display: grid; gap: 14px; }
+.side-stack h2 { font-size: 1.1rem; margin-bottom: 12px; }
+.resume { border-color: #cec7fb; }
+.resume p { font-size: .87rem; margin-bottom: 12px; }
+.stat-row { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 9px; padding: 10px 0; border-bottom: 1px solid #eeedf5; font-size: .87rem; }
+.stat-row > strong { font-size: 1.16rem; font-variant-numeric: tabular-nums; }
+.stat-icon { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 9px; font-weight: 780; font-size: 1rem; }
+.stat-complete { color: var(--good); background: var(--good-soft); }
+.stat-mistake { color: var(--bad); background: var(--bad-soft); }
+.overview .button { margin-top: 14px; }
+.page-title { font-size: clamp(1.8rem, 4vw, 2.55rem); letter-spacing: -.045em; }
+.page-heading { margin: 0 0 18px; }
+.page-heading p { margin-top: 6px; color: var(--muted); }
+.quiz-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(235px, 0.95fr); gap: 18px; align-items: start; }
+.quiz-top, .quiz-actions, .result-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.quiz-top { justify-content: space-between; margin-bottom: 11px; }
+.quiz-title { font-size: 1.48rem; letter-spacing: -.03em; }
+.tag { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-dark); font-size: .76rem; font-weight: 720; white-space: nowrap; }
+.tag.good { background: var(--good-soft); color: var(--good); }
+.tag.bad { background: var(--bad-soft); color: var(--bad); }
+.tag.blank { background: #eeeef5; color: var(--muted); }
+.quiz-caption { color: var(--muted); margin-bottom: 7px; font-size: .83rem; }
+.question-text { font-size: clamp(1.13rem, 2.1vw, 1.5rem); line-height: 1.38; overflow-wrap: anywhere; }
+.answers { min-width: 0; margin: 15px 0 0; padding: 0; border: 0; display: grid; gap: 8px; }
+.answer { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 53px; padding: 8px 10px; background: #fbfbfe; border: 1px solid var(--line); border-radius: 12px; font-size: .935rem; overflow-wrap: anywhere; }
+label.answer { cursor: pointer; }
+label.answer:not(:has(input:disabled)):hover { border-color: #a59be9; }
+label.answer:has(input:disabled) { cursor: default; }
+.answer input { position: absolute; left: 14px; top: 14px; opacity: 0; }
+.answer:has(input:focus-visible) { outline: 3px solid #6258e6; outline-offset: 2px; }
+.answer-letter { display: grid; place-items: center; width: 33px; height: 33px; border-radius: 8px; color: var(--muted); background: #f0eff8; font-weight: 750; }
+.answer.selected { background: var(--accent-soft); border-color: #9488e8; }
+.answer.selected .answer-letter { color: white; background: var(--accent); }
+.answer.correct { background: var(--good-soft); border-color: #92d4b2; }
+.answer.correct .answer-letter { color: white; background: var(--good); }
+.answer.incorrect { background: var(--bad-soft); border-color: #e7a3b2; }
+.answer.incorrect .answer-letter { color: white; background: var(--bad); }
+.answer-mark { display: inline-block; margin: 5px 0 0; font-size: .75rem; font-weight: 730; }
+.answer.correct .answer-mark { color: var(--good); }
+.answer.incorrect .answer-mark { color: var(--bad); }
+.feedback { margin-top: 12px; font-size: .87rem; font-weight: 680; color: var(--good); }
+.feedback.wrong { color: var(--bad); }
+.quiz-actions { margin-top: 17px; justify-content: space-between; }
+.action-end { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.quiz-side { position: sticky; top: 14px; }
+.progress-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: .85rem; color: var(--muted); }
+.progress-head strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+progress { width: 100%; height: 8px; display: block; border: 0; border-radius: 20px; background: #eceafa; accent-color: var(--accent); overflow: hidden; }
+progress::-webkit-progress-bar { background: #eceafa; }
+progress::-webkit-progress-value { background: var(--accent); border-radius: 20px; }
+progress::-moz-progress-bar { background: var(--accent); border-radius: 20px; }
+.jump { margin-top: 16px; }
+.jump summary { cursor: pointer; font-size: .91rem; font-weight: 710; }
+.jump-grid { max-height: 252px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 5px; padding: 5px 4px; margin: 7px -4px 0; scrollbar-color: #c9c4ee transparent; }
+.jump-button { min-height: 34px; border-radius: 8px; color: var(--muted); background: #fafaff; border: 1px solid var(--line); padding: 0 1px; font-size: .79rem; font-weight: 660; }
+.jump-button:hover { border-color: #a59be9; }
+.jump-button.answered { color: var(--accent-dark); background: var(--accent-soft); border-color: #c7bef7; }
+.jump-button.good { color: var(--good); background: var(--good-soft); border-color: #aadbc0; }
+.jump-button.bad { color: var(--bad); background: var(--bad-soft); border-color: #efbfca; }
+.jump-button[aria-current="step"] { outline: 2px solid var(--accent); outline-offset: -2px; }
+.quiz-side .button { margin-top: 16px; }
+.results, .inner-page { display: grid; gap: 14px; }
+.results > .page-heading, .inner-page > .page-heading { margin-bottom: 0; }
+.score-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; align-items: center; }
+.score-main { display: grid; align-content: center; justify-items: center; min-width: 140px; min-height: 112px; padding: 10px 18px; background: var(--accent-soft); color: var(--accent-dark); border-radius: 16px; text-align: center; }
+.score-main strong { font-size: 2rem; line-height: 1.1; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.score-main span { font-size: .83rem; margin-top: 5px; font-weight: 690; }
+.score-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.score-stat { padding: 9px 12px; border: 1px solid var(--line); border-radius: 11px; display: grid; font-size: .8rem; color: var(--muted); }
+.score-stat strong { font-size: 1.42rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.score-stat.good strong { color: var(--good); }
+.score-stat.bad strong { color: var(--bad); }
+.score-note { color: var(--muted); font-size: .83rem; margin-top: 7px; }
+.result-actions { margin-top: 13px; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 11px 0; }
+.filter { min-height: 40px; padding: 6px 11px; }
+.review-list { display: grid; gap: 7px; }
+.review-item { border: 1px solid var(--line); border-radius: 11px; background: #fbfbff; }
+.review-item summary { cursor: pointer; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) auto 15px; align-items: center; gap: 9px; padding: 10px 12px; font-size: .9rem; }
+.review-item summary::-webkit-details-marker { display: none; }
+.review-item summary:hover { background: #f5f3ff; border-radius: 10px; }
+.review-title { font-weight: 630; overflow-wrap: anywhere; }
+.review-title small { display: block; color: var(--muted); font-size: .73rem; font-weight: 650; }
+.chevron { justify-self: center; width: 8px; height: 8px; border: solid var(--muted); border-width: 0 1.6px 1.6px 0; transform: rotate(45deg) translateY(-2px); }
+.review-item[open] .chevron { transform: rotate(-135deg) translateY(-2px); }
+.review-body { display: grid; gap: 6px; padding: 0 10px 10px; }
+.review-body .answer { min-height: 44px; padding-block: 5px; }
+.review-summary { color: var(--muted); font-size: .8rem; margin: 1px 2px; overflow-wrap: anywhere; }
+.empty { padding: 26px; text-align: center; }
+.empty p { margin: 7px auto 14px; max-width: 45ch; color: var(--muted); }
+.bank-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.bank-controls .count-row { margin: 0; }
+.history-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.history-row { padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 10px 14px; }
+.history-row small { display: block; margin-top: 1px; color: var(--muted); overflow-wrap: anywhere; }
+.history-row .button { min-height: 40px; }
+.notice { color: var(--warn); background: var(--warn-soft); padding: 12px; border-radius: 9px; }
+dialog { width: min(430px, calc(100% - 32px)); border: 1px solid var(--line); border-radius: 18px; padding: 23px; color: var(--ink); box-shadow: 0 18px 60px #1819414d; }
+dialog::backdrop { background: #1b1b3c7a; }
+dialog p { margin-top: 9px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 17px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 960px) {
+  .hero-copy { max-width: 56%; }
+  .hero-graphic { right: 12px; }
+  .dashboard { grid-template-columns: minmax(0, 1.7fr) minmax(225px, 1fr); gap: 14px; }
+  .card { padding: 19px; }
+}
+@media (max-width: 700px) {
+  .shell { width: calc(100% - 32px); }
+  .topbar { min-height: 65px; }
+  .brand-text small { display: none; }
+  .brand-mark { width: 35px; height: 35px; border-radius: 10px; }
+  .brand { gap: 7px; }
+  .tabs button { padding-inline: 8px; font-size: .82rem; }
+  .main { padding-top: 17px; }
+  .hero { min-height: 198px; padding: 22px 24px; border-radius: 19px; }
+  .hero-copy { max-width: 66%; }
+  .hero-kicker { font-size: .61rem; }
+  .hero-graphic { right: -42px; transform: translateY(-50%) scale(.65); transform-origin: center right; }
+  .dashboard, .quiz-layout { grid-template-columns: minmax(0, 1fr); gap: 11px; margin-top: 12px; }
+  .side-stack { gap: 11px; }
+  .quiz-side { position: static; }
+  .jump-grid { grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); }
+  .jump-button { min-height: 44px; }
+  .footer { padding: 16px 0 24px; flex-wrap: wrap; gap: 3px 13px; }
+}
+@media (max-width: 430px) {
+  .shell { width: calc(100% - 22px); }
+  .topbar { gap: 4px; }
+  .brand-mark { width: 34px; height: 34px; }
+  .brand-text strong { font-size: .82rem; }
+  .tabs { gap: 0; padding: 3px; }
+  .tabs button { padding-inline: 7px; }
+  .tab-count { padding-inline: 4px; min-width: 16px; }
+  .hero { padding: 19px 17px; }
+  .hero-copy { max-width: 78%; }
+  .hero h1 { font-size: 2.45rem; }
+  .hero-kicker { max-width: 215px; }
+  .hero p { max-width: 225px; }
+  .hero-graphic { right: -20px; opacity: .82; transform: translateY(-39%) scale(.44); }
+  .card { padding: 15px; border-radius: 16px; }
+  .presets { gap: 4px; }
+  .preset { font-size: .81rem; }
+  .mode-option { padding: 9px 8px; gap: 6px; }
+  .setup-actions { gap: 6px; }
+  .start-button { padding-inline: 9px; }
+  .check-row { font-size: .8rem; }
+  .score-card { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .score-main { min-height: 75px; }
+  .score-stat { padding: 7px 8px; }
+  .history-row { column-gap: 5px; padding-inline: 9px; }
+  .history-row .button { padding-inline: 8px; }
+}
+@media (max-width: 345px) {
+  .brand-text { display: none; }
+  .hero-copy { max-width: 96%; }
+  .hero-graphic { display: none; }
+  .presets { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .setup-actions { align-items: stretch; flex-direction: column; }
+  .quiz-actions, .action-end { justify-content: flex-start; }
+  .review-item summary { grid-template-columns: minmax(0, 1fr) 15px; }
+  .review-item summary .tag { grid-column: 1; grid-row: 2; justify-self: start; }
+  .review-item summary .chevron { grid-column: 2; grid-row: 1; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#app">Đến nội dung chính</a>
+<header class="site-header">
+  <div class="shell topbar">
+    <button class="brand" type="button" data-view="home" aria-label="Về trang ôn tập HP2">
+      <span class="brand-mark" aria-hidden="true"><i></i></span>
+      <span class="brand-text"><strong>Ôn tập HP2</strong><small>Giáo dục quốc phòng và an ninh</small></span>
+    </button>
+    <nav class="tabs" aria-label="Điều hướng chính">
+      <button type="button" data-view="home">Ôn tập</button>
+      <button type="button" data-view="mistakes">Câu sai<span class="tab-count" id="nav-count" hidden></span></button>
+      <button type="button" data-view="history">Lịch sử</button>
+    </nav>
+  </div>
+</header>
+<main class="shell main" id="app" tabindex="-1">
+  <noscript><p class="notice">Hãy bật JavaScript trong trình duyệt để làm bài ôn tập.</p></noscript>
+</main>
+<footer class="shell footer">
+  <span>Nguồn câu hỏi và đáp án <strong>Giải đáp án HP2(1).docx</strong></span>
+  <span id="storage-status">Tiến độ được lưu trên trình duyệt này</span>
+</footer>
+
+<template id="home-template">
+  <section class="hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+      <span class="hero-kicker"><span></span> GIÁO DỤC QUỐC PHÒNG VÀ AN NINH</span>
+      <h1 id="home-title">Ôn tập HP2</h1>
+      <p>Công tác quốc phòng và an ninh</p>
+      <span class="hero-chip"><strong data-total></strong> câu trắc nghiệm</span>
+    </div>
+    <div class="hero-graphic" aria-hidden="true">
+      <div class="hero-orbit"></div><div class="hero-orbit orbit-inner"></div>
+      <i class="star star-one">✦</i><i class="star star-two">✦</i><i class="star star-three">✧</i>
+      <div class="paper paper-back"></div>
+      <div class="paper paper-front">
+        <div class="paper-clip"></div>
+        <div class="paper-title"></div><div class="paper-line"></div>
+        <div class="paper-option"><i></i><b></b></div>
+        <div class="paper-option paper-correct"><i></i><b></b></div>
+        <div class="paper-option"><i></i><b></b></div>
+      </div>
+      <span class="hero-check"></span>
+    </div>
+  </section>
+  <div class="dashboard">
+    <section class="card setup" aria-labelledby="setup-title">
+      <div class="section-heading">
+        <h2 id="setup-title">Tạo lượt ôn tập</h2>
+        <p>Chọn số câu và cách bạn muốn làm bài.</p>
+      </div>
+      <form id="setup-form">
+        <fieldset class="setup-group">
+          <legend>Số câu</legend>
+          <div id="presets" class="presets"></div>
+          <div class="count-row">
+            <label for="custom-count">Số câu tùy chọn</label>
+            <div class="count-field"><input type="number" id="custom-count" inputmode="numeric" required min="1" step="1" aria-describedby="count-range"><span>câu</span></div>
+            <span class="muted range" id="count-range"></span>
+          </div>
+        </fieldset>
+        <fieldset class="setup-group">
+          <legend>Chế độ</legend>
+          <div class="mode-grid">
+            <label class="mode-option"><input type="radio" name="mode" value="practice"><span><strong>Ôn tập</strong><small>Xem đáp án sau khi kiểm tra từng câu</small></span></label>
+            <label class="mode-option"><input type="radio" name="mode" value="exam"><span><strong>Làm đề</strong><small>Xem đáp án sau khi nộp bài</small></span></label>
+          </div>
+        </fieldset>
+        <div class="setup-actions">
+          <label class="check-row"><input type="checkbox" id="random-order"><span>Chọn câu ngẫu nhiên</span></label>
+          <button type="submit" class="button primary start-button"><span id="start-label">Bắt đầu ôn tập</span><span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </section>
+    <div class="side-stack">
+      <section class="card resume" id="resume" hidden aria-labelledby="resume-title">
+        <h2 id="resume-title">Bài đang làm</h2>
+        <p id="resume-description" class="muted"></p>
+        <button type="button" class="button primary full" data-view="quiz">Làm tiếp <span aria-hidden="true">→</span></button>
+      </section>
+      <section class="card overview" aria-labelledby="overview-title">
+        <h2 id="overview-title">Tiến độ của bạn</h2>
+        <div class="stat-row"><span class="stat-icon stat-complete" aria-hidden="true">✓</span><span>Lượt đã hoàn thành</span><strong id="attempt-count">0</strong></div>
+        <div class="stat-row"><span class="stat-icon stat-mistake" aria-hidden="true">↺</span><span>Câu sai cần ôn</span><strong id="mistake-count">0</strong></div>
+        <button type="button" class="button secondary full" data-view="mistakes">Ôn lại câu sai <span aria-hidden="true">→</span></button>
+      </section>
+    </div>
+  </div>
+</template>
+
+<dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-copy">
+  <form method="dialog">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-copy" class="muted"></p>
+    <div class="dialog-actions">
+      <button type="submit" class="button secondary" value="cancel" id="confirm-cancel" autofocus>Hủy</button>
+      <button type="submit" class="button primary" value="ok" id="confirm-ok"></button>
+    </div>
+  </form>
+</dialog>
+<script id="question-bank" type="application/json">
+[{"id":1,"text":"Chiến lược “diễn biến hoà bình” được bắt nguồn từ nước nào?","options":["Nước Mỹ.","Nước Đức.","Nước Pháp.","Nước Nga."],"answer":0},{"id":2,"text":"Biện pháp được chủ nghĩa đế quốc và các thế lực thù địch sử dụng trong chiến lược “diễn biến hoà bình” là:","options":["Biện pháp quân sự.","Biện pháp phi quân sự.","Biện pháp vũ trang.","Biện pháp ngoại giao."],"answer":1},{"id":3,"text":"Bạo loạn lật đổ gồm những hình thức nào?","options":["Bạo loạn vũ trang.","Bạo loạn chính trị.","Bạo loạn chính trị kết hợp bạo loạn vũ trang.","Bạo loạn vũ trang kết hợp bạo loạn gây rối."],"answer":2},{"id":4,"text":"“Diễn biến hoà bình” là chiến lược cơ bản nhằm lật đổ chế độ chính trị của các nước tiến bộ, trước hết là các nước ……… từ bên trong.","options":["“chủ nghĩa đế quốc”.","“xã hội chủ nghĩa”.","“phát triển”.","“đang phát triển”."],"answer":1},{"id":5,"text":"Trong các thủ đoạn sau, thủ đoạn nào không phải của chiến lược “diễn biến hòa bình”?","options":["Xâm nhập về văn hóa.","Phát động chiến tranh hạt nhân.","Chống phá về chính trị tư tưởng.","Vô hiệu hóa lực lượng vũ trang."],"answer":1},{"id":6,"text":"Một trong những quan điểm trong đấu tranh phòng chống chiến lược \"diễn biến hòa bình\":","options":["Là một cuộc đấu tranh dân tộc rất gay go, quyết liệt trên mọi lĩnh vực.","Là một cuộc đấu tranh giai cấp gay go, quyết liệt, lâu dài và phức tạp trên mọi lĩnh vực.","Là một cuộc đấu tranh giai cấp, đấu tranh dân tộc gay go, quyết liệt, lâu dài và phức tạp trên mọi lĩnh vực.","Là một cuộc đấu tranh giải quyết vấn đề ai thắng ai giữa chủ nghĩa tư bản và chủ nghĩa xã hội."],"answer":2},{"id":7,"text":"Nguyên tắc xử trí khi có tình huống bạo loạn xảy ra là:","options":["Nhanh gọn, kiên quyết, linh hoạt, đúng đối tượng, không để lan rộng, kéo dài.","Nhanh gọn, kiên quyết, triệt để đúng đối tượng, không để lan rộng, kéo dài.","Nhanh gọn, linh hoạt, khôn khéo đúng đối tượng, không để lan rộng, kéo dài.","Nhanh gọn, kiên quyết, linh hoạt, đúng đối tượng, sử dụng lực lượng và phương thức đấu tranh phù hợp, không để lan rộng kéo dài."],"answer":3},{"id":8,"text":"Đẩy lùi tệ quan liêu, tham nhũng, tiêu cực trong xã hội, giữ vững định hướng xã hội chủ nghĩa trên các lĩnh vực, chống nguy cơ tụt hậu về kinh tế. Được xác định là:","options":["Giải pháp phòng chống chiến lược “diễn biến hoà bình”.","Nhiệm vụ phòng chống chiến lược “diễn biến hoà bình”.","Phương châm phòng chống chiến lược “diễn biến hoà bình”.","Quan điểm phòng chống chiến lược “diễn biến hoà bình”."],"answer":0},{"id":9,"text":"Chiến lược “diễn biến hoà bình” hình thành và phát triển qua mấy giai đoạn?","options":["Một giai đoạn.","Hai giai đoạn.","Ba giai đoạn.","Bốn giai đoạn."],"answer":1},{"id":10,"text":"Mục tiêu nhất quán của chủ nghĩa đế quốc và các thế lực thù địch trong sử dụng chiến lược “diễn biến hoà bình” đối với Việt Nam là:","options":["Thực hiện âm mưu xoá bỏ vai trò lãnh đạo của Đảng, xoá bỏ chế độ xã hội chủ nghĩa, lái nước ta đi theo con đường chủ nghĩa tư bản và lệ thuộc vào chủ nghĩa đế quốc.","Thực hiện âm mưu xoá bỏ vai trò lãnh đạo của Đảng, xoá bỏ chế độ chủ nghĩa đế quốc, lái nước ta đi theo con đường xã hội chủ nghĩa và lệ thuộc vào chủ nghĩa đế quốc.","Thực hiện âm mưu xoá bỏ vai trò lãnh đạo của Đảng, xoá bỏ chế độ xã hội chủ nghĩa, lái nước ta đi theo con đường chủ nghĩa tư bản và lệ thuộc vào thế lực phản động.","Thực hiện âm mưu xoá bỏ vai trò lãnh đạo của Đảng, xoá bỏ chế độ xã hội chủ nghĩa, lái nước ta đi theo con đường chủ nghĩa tư bản và lệ thuộc vào chủ nghĩa xã hội."],"answer":0},{"id":11,"text":"Mục đích của thủ đoạn chống phá trên lĩnh vực đối ngoại trong chiến lược “diễn biến hoà bình” là:","options":["Lợi dụng chính sách để đầu tư vốn, tạo sức ép về chính trị.","Chia rẽ tình đoàn kết hữu nghị giữa Việt Nam với Lào, Campuchia và các nước xã hội chủ nghĩa, hạ thấp uy tín của nước ta trên trường quốc tế.","Kích động đòi phủ nhận vai trò lãnh đạo của Đảng trong lĩnh vực quốc phòng, an ninh và đối với lực lượng vũ trang.","Thực hiện xâm nhập, tăng cường hoạt động tình báo thu thập bí mật quốc gia."],"answer":1},{"id":12,"text":"Thủ đoạn chống phá trên lĩnh vực tôn giáo, dân tộc của chủ nghĩa đế quốc là:","options":["Phá vỡ nền tảng tư tưởng của Đảng Cộng sản Việt Nam, ra sức truyền bá tư tưởng tư sản vào các tầng lớp nhân dân.","Lợi dụng chính sách tự do tôn giáo, tuyên truyền tà đạo trái phép, gây mất ổn định và phá vỡ khối đại đoàn kết dân tộc.","Chia rẽ tình đoàn kết hữu nghị giữa Việt Nam với Lào, Campuchia và các nước xã hội chủ nghĩa","Chuyển hóa nền kinh tế thị trường định hướng XHCN ở Việt Nam dần dần theo quỹ đạo kinh tế thị trường TBCN."],"answer":1},{"id":13,"text":"Lợi dụng xu thế mở rộng hợp tác quốc tế để du nhập văn hóa phẩm đồi trụy, lối sống thực dụng được xác định là thủ đoạn chống phá trên lĩnh vực nào?","options":["Chính trị.","Tôn giáo, dân tộc.","Tư tưởng, văn hóa.","Quốc phòng, an ninh."],"answer":2},{"id":14,"text":"“Mỹ sẽ giành thắng lợi bằng hòa bình” là lời tuyên bố của Tổng thống nào theo bài giảng?","options":["John F. Kennedy.","Dwight D. Eisenhower.","Harry S. Truman.","Gerald Ford."],"answer":1},{"id":15,"text":"Bạo loạn lật đổ là hành động chống phá có tổ chức do:","options":["Lực lượng phản động hay lực lượng ly khai, đối lập trong nước hoặc cấu kết với nước ngoài tiến hành.","Lực lượng phản động đối lập trong nước hoặc cấu kết với tội phạm tiến hành.","Lực lượng quân sự tiến hành lật đổ chính quyền ở địa phương hay trung ương.","Lực lượng gián điệp tiến hành lật đổ chính quyền ở địa phương hay trung ương."],"answer":0},{"id":16,"text":"Giải pháp phòng chống chiến lược “diễn biến hoà bình” là:","options":["Xây dựng cơ sở chính trị - xã hội vững mạnh về mọi mặt.","Bảo vệ sự nghiệp đổi mới và lợi ích quốc gia dân tộc.","Chủ động khôn khéo xử lý tình huống khi có bạo loạn xảy ra.","Tranh thủ sự ủng hộ của nhân dân trong nước và bạn bè quốc tế."],"answer":0},{"id":17,"text":"Nội dung nào có ý nghĩa trực tiếp củng cố “thế trận lòng dân” trong phòng, chống chiến lược “diễn biến hòa bình”?","options":["Chăm lo đời sống nhân dân, thực hiện dân chủ, công bằng xã hội và giải quyết kịp thời những vấn đề phát sinh từ cơ sở.","Tập trung sử dụng lực lượng chuyên trách tại những địa bàn trọng điểm.","Thu hẹp hoạt động giao lưu, hợp tác quốc tế để hạn chế tác động từ bên ngoài.","Chỉ tăng cường biện pháp quản lý hành chính đối với các hoạt động xã hội."],"answer":0},{"id":18,"text":"Thủ đoạn về kinh tế trong chiến lược “diễn biến hoà bình” của địch được coi là:","options":["Mũi nhọn.","Hàng đầu.","Ngòi nổ.","Hậu thuẫn."],"answer":0},{"id":19,"text":"Thủ đoạn về chính trị trong chiến lược “diễn biến hoà bình” của địch được coi là:","options":["Mũi nhọn.","Hàng đầu.","Ngòi nổ.","Hậu thuẫn."],"answer":1},{"id":20,"text":"Thủ đoạn trong lĩnh vực tôn giáo, dân tộc của chiến lược “diễn biến hoà bình” được coi là:","options":["Mũi nhọn.","Hàng đầu.","Ngòi nổ.","Hậu thuẫn."],"answer":2},{"id":21,"text":"Phòng chống chiến lược “diễn biến hoà bình”, bạo loạn lật đổ hiện nay được xác định là:","options":["Nhiệm vụ cấp bách hàng đầu, thường xuyên và lâu dài.","Nhiệm vụ cơ bản trước mắt.","Nhiệm vụ quan trọng nhất.","Nhiệm vụ trọng tâm của cách mạng nước ta."],"answer":0},{"id":22,"text":"Để góp phần làm thất bại chiến lược “diễn biến hoà bình”, bạo loạn lật đổ cần nắm vững một trong các mục tiêu:","options":["Bảo vệ sự nghiệp đổi mới và lợi ích quốc gia, dân tộc.","Bảo vệ an ninh, chính trị của đất nước.","Bảo vệ tài sản và vận mệnh của đất nước.","Bảo vệ tài sản và tính mạng của nhân dân."],"answer":0},{"id":23,"text":"Trong quá trình gây bạo loạn, bọn phản động tìm mọi cách để?","options":["Mở rộng quy mô, lực lượng.","Mở rộng phạm vi, quy mô, lực lượng và kêu gọi sự tài trợ tiền của, vũ khí ngoài nước.","Mở rộng phạm vi, quy mô, lực lượng đập phá trụ sở, uy hiếp chính quyền địa phương.","Mở rộng phạm vi, quy mô, lực lượng đập phá trụ sở, lật đổ chính quyền địa phương."],"answer":1},{"id":24,"text":"Một trong những quan điểm đấu tranh chống chiến lược “diễn biến hoà bình” là:","options":["Chống “diễn biến hoà bình” là lâu dài trong các nhiệm vụ quốc phòng, an ninh hiện nay để bảo vệ vững chắc Tổ quốc xã hội chủ nghĩa.","Chống “diễn biến hoà bình” là quan trọng trong các nhiệm vụ quốc phòng, an ninh hiện nay để bảo vệ vững chắc Tổ quốc xã hội chủ nghĩa.","Chống “diễn biến hoà bình” là thường xuyên trong các nhiệm vụ quốc phòng, an ninh hiện nay để bảo vệ vững chắc Tổ quốc xã hội chủ nghĩa.","Chống “diễn biến hoà bình” là cấp bách hàng đầu trong các nhiệm vụ quốc phòng, an ninh hiện nay để bảo vệ vững chắc Tổ quốc xã hội chủ nghĩa."],"answer":3},{"id":25,"text":"Thực hiện thủ đoạn chiến lược “diễn biến hoà bình” về tư tưởng, văn hoá, kẻ thù tập trung tấn công?","options":["Làm phai nhạt giá trị của văn hoá Việt Nam.","Làm phai mờ bản sắc văn hoá và giá trị văn hoá của dân tộc Việt Nam.","Vào những sản phẩm văn hoá quý báu của dân tộc Việt Nam.","Vào nền văn hoá mang bản sắc dân tộc Việt Nam."],"answer":1},{"id":26,"text":"Kẻ thù thực hiện thủ đoạn “diễn biến hoà bình” phá hoại kinh tế của nước ta nhằm:","options":["Đặt ra các điều kiện buộc ta phải theo quỹ đạo của chúng.","Đặt ra các điều kiện tạo cớ tiến công quân sự.","Đặt ra các điều kiện gây sức ép về chính trị.","Đặt ra các điều kiện lật đổ hệ thống chính trị."],"answer":2},{"id":27,"text":"“Diễn biến hoà bình” và bạo loạn lật đổ có mối quan hệ như thế nào?","options":["Diễn biến hoà bình là quá trình tạo nên những điều kiện, thời cơ cho bạo loạn lật đổ.","Diễn biến hoà bình là nguyên nhân cho bạo loạn lật đổ.","Diễn biến hoà bình là thời cơ cho bạo loạn lật đổ.","Diễn biến hoà bình là thách thức cho bạo loạn lật đổ."],"answer":0},{"id":28,"text":"Mục đích chống phá tư tưởng - văn hoá trong chiến lược “Diễn biến hoà bình” là:","options":["Xoá bỏ nền tảng, tư tưởng xã hội chủ nghĩa.","Xoá bỏ sự quản lý điều hành của Nhà nước.","Xoá bỏ chế độ chủ nghĩa tư bản.","Xoá bỏ chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh."],"answer":3},{"id":29,"text":"Chủ nghĩa đế quốc và các thế lực thù địch xác định lĩnh vực chống phá hàng đầu trong chiến lược “diễn biến hoà bình” là:","options":["Kinh tế, chính trị.","Văn hoá, tư tưởng.","Chính trị, tư tưởng.","Dân tộc, tôn giáo."],"answer":2},{"id":30,"text":"“Diễn biến hoà bình” là chiến lược nhằm mục đích:","options":["Thực hiện mưu đồ bá chủ thế giới.","Lật đổ chế độ chính trị của các nước tiến bộ.","Răn đe quân sự đối với các nước tiến bộ.","Lật đổ chế độ các nước chủ nghĩa đế quốc."],"answer":1},{"id":31,"text":"Đối tượng trọng điểm của chiến lược “diễn biến hòa bình” hiện nay là:","options":["Các nước tư bản, các quốc gia thuộc khối liên minh Châu âu.","Các nước đang phát triển và các quốc gia khu vực Đông Nam á.","Các nước xã hội chủ nghĩa còn lại, trong đó có Việt Nam.","Các quốc gia thuộc khu vực châu Phi, Bắc Mĩ."],"answer":2},{"id":32,"text":"Trong lĩnh vực tư tưởng – chính trị, thủ đoạn chủ yếu của các thế lực thù địch là gì?","options":["Tuyên truyền, xuyên tạc, phủ nhận Chủ nghĩa Mác - Lênin.","Phát triển văn hóa dân tộc, tạo niềm tin quốc tế.","Nâng cao dân trí, ổn định đời sống cộng đồng, dân tộc.","Bảo vệ truyền thống văn hóa, lòng tự hào, tự tôn dân tộc."],"answer":0},{"id":33,"text":"Trong lĩnh vực quốc phòng và an ninh, âm mưu trọng điểm của các thế lực thù địch là gì?","options":["Phi chính trị hóa quân đội.","Tăng cường huấn luyện, nâng cao năng lực.","Nâng cao kỹ thuật quốc phòng và an ninh.","Mở rộng hợp tác quốc tế về quốc phòng và an ninh."],"answer":0},{"id":34,"text":"Kết hợp “diễn biến hòa bình” với bạo loạn lật đổ nhằm:","options":["Tăng cường đối thoại.","Thúc đẩy cải cách hành chính.","Tạo điều kiện cho can thiệp từ bên ngoài.","Xây dựng xã hội dân chủ."],"answer":2},{"id":35,"text":"Điều kiện tiên quyết để làm thất bại mọi âm mưu, thủ đoạn “diễn biến hòa bình” là:","options":["Giữ vững sự lãnh đạo của Đảng, củng cố niềm tin nhân dân.","Sự giúp đỡ các lực lượng từ bên ngoài.","Giảm giáo dục chính trị, tăng cường quan hệ quốc tế.","Phát triển kinh tế thị trường tư bản, hội nhập sâu rộng."],"answer":0},{"id":36,"text":"Theo khái niệm về Dân tộc, thì dân tộc là:","options":["Cộng đồng người ổn định, hình thành trong lịch sử, tạo lập một quốc gia…","Nhóm người có cùng chung lợi ích.","Tập đoàn người trong xã hội.","Tập đoàn người có vũ trang."],"answer":0},{"id":37,"text":"Dân tộc được hiểu theo nghĩa hẹp là:","options":["Các thành viên của một nhóm người có chung sở thích.","Các thành viên cùng dân tộc sử dụng một ngôn ngữ chung (tiếng mẹ đẻ) để giao tiếp nội bộ dân tộc.","Là nhóm người đặt dưới sự chỉ đạo của một tổ chức.","Là các thành viên có chung lợi ích nhóm."],"answer":1},{"id":38,"text":"Dân tộc được hiểu theo nghĩa rộng là:","options":["Các thành viên trong xã hội có cùng chung đặc điểm tâm lý, văn hóa – xã hội.","Là một cộng đồng người cùng chung lợi ích, cùng thực hiện một nhiệm vụ.","Là một cộng đồng chính trị - xã hội, được chỉ đạo bởi một nhà nước, thiết lập trên một lãnh thổ chung.","Là cộng đồng người thuộc giai cấp thống trị."],"answer":2},{"id":39,"text":"“Cộng đồng người ổn định, hình thành trong lịch sử, tạo lập một quốc gia, trên cơ sở cộng đồng bền vững về: lãnh thổ quốc gia, kinh tế, ngôn ngữ, truyền thống, văn hóa, đặc điểm tâm lý, ý thức về dân tộc và tên gọi của dân tộc”. Là khái niệm:","options":["Tín ngưỡng.","Mê tín dị đoan.","Tôn giáo.","Dân tộc."],"answer":3},{"id":40,"text":"Việt Nam có bao nhiêu tôn giáo và bao nhiêu tổ chức tôn giáo được Nhà nước công nhận hiện nay?","options":["14 tôn giáo và 41 tổ chức.","15 tôn giáo và 42 tổ chức.","16 tôn giáo và 43 tổ chức.","17 tôn giáo và 44 tổ chức."],"answer":2},{"id":41,"text":"Hiện nay quan hệ dân tộc, sắc tộc trên thế giới vẫn diễn ra rất phức tạp, nóng bỏng ở:","options":["Châu Phi và Mỹ Latinh.","Châu Á và Châu Âu.","Phạm vi quốc gia, khu vực và quốc tế.","Các nước xã hội chủ nghĩa."],"answer":2},{"id":42,"text":"Một trong những đặc trưng của các dân tộc ở Việt Nam là:","options":["Các dân tộc thiểu số ở Việt Nam cư trú du canh, du cư.","Các dân tộc thiểu số ở Việt Nam cư trú tập trung.","Các dân tộc thiểu số ở Việt Nam cư trú ở rừng núi.","Các dân tộc thiểu số ở Việt Nam cư trú phân tán và xen kẽ."],"answer":3},{"id":43,"text":"Tôn giáo là một hình thái ý thức xã hội, phản ánh hiện thực khách quan, theo:","options":["Quan niệm hoang đường, ảo tưởng, phù hợp với tâm lý, hành vi của con người.","Trào lưu của xã hội, phù hợp với tư tưởng, tình cảm, niềm tin của con người.","Quy luật phát triển của đời sống xã hội, được mọi người tin theo.","Chuẩn mực đạo đức, văn hóa, truyền thống của con người."],"answer":0},{"id":44,"text":"Tôn giáo có nguồn gốc từ các yếu tố:","options":["Kinh tế - xã hội, ý thức và hành vi của con người.","Chính trị - xã hội, tinh thần và tâm lý.","Chính trị - xã hội, kinh tế và tinh thần.","Kinh tế - xã hội, nhận thức và tâm lý."],"answer":3},{"id":45,"text":"Tính chất của tôn giáo, gồm:","options":["Tính kế thừa, tính phát triển và tính hoàn thiện.","Tính phát triển, tính chọn lọc và tính bổ sung.","Tính lịch sử, tính quần chúng, tính chính trị.","Tính kế thừa, tính xây dựng, tính phục vụ."],"answer":2},{"id":46,"text":"Một trong những quan điểm chủ nghĩa Mác – Lênin về giải quyết vấn đề tôn giáo trong cách mạng xã hội chủ nghĩa là:","options":["Quán triệt quan điểm tôn trọng pháp luật.","Quán triệt quan điểm tôn trọng quần chúng nhân dân.","Quán triệt quan điểm tôn trọng giáo lý tôn giáo .","Quán triệt quan điểm lịch sử cụ thể ."],"answer":3},{"id":47,"text":"Nội dung cốt lõi của công tác tôn giáo ở Việt Nam là:","options":["Vận động quần chúng “hướng về thần linh, sống theo bổn phận”.","Vận động quần chúng sống “tốt đời, đẹp đạo”.","Vận động quần chúng sống “dĩ hòa, vi quý”.","Vận động quần chúng sống “từ bi, bác ái”"],"answer":1},{"id":48,"text":"Theo báo cáo của Trung tâm Nghiên cứu Pew (PRC) công bố ngày 09/6/2025, người theo Kitô giáo chiếm bao nhiêu phần trăm dân số thế giới vào năm 2020?","options":["28,8%.","25,6%.","24,2%.","14,9%."],"answer":0},{"id":49,"text":"Theo thông tin của Cục Dân số (Bộ Y tế), được Báo Điện tử Chính phủ đăng ngày 22/01/2026, năm 2025 Việt Nam có quy mô dân số khoảng 102,3 triệu người. Với quy mô này, dân số Việt Nam đứng thứ mấy ở Đông Nam Á và trên thế giới?","options":["Thứ 3 ở Đông Nam Á và thứ 16 trên thế giới.","Thứ 3 ở Đông Nam Á và thứ 15 trên thế giới.","Thứ 4 ở Đông Nam Á và thứ 16 trên thế giới.","Thứ 4 ở Đông Nam Á và thứ 15 trên thế giới."],"answer":0},{"id":50,"text":"Theo thông tin trên Cổng thông tin điện tử Bộ Dân tộc và Tôn giáo công bố tính đến năm 2026, Việt Nam có bao nhiêu dân tộc cùng sinh sống?","options":["53 dân tộc.","54 dân tộc.","55 dân tộc.","56 dân tộc."],"answer":1},{"id":51,"text":"Một trong những giải pháp cơ bản đấu tranh phòng, chống lợi dụng vấn đề dân tộc, tôn giáo là:","options":["Tạo mọi điều kiện cho đồng bào các dân tộc, các tôn giáo thực hiện tốt nghĩa vụ của mình.","Chăm lo, nâng cao đời sống vật chất, tinh thần của đồng bào các dân tộc, các tôn giáo.","Chú trọng công tác giáo dục, thuyết phục đối các già làng, trưởng bản, chức sắc tôn giáo.","Kịp thời phát hiện, ngăn chặn, đối phó có hiệu quả đối với những lực lượng phản động."],"answer":1},{"id":52,"text":"Chức năng cơ bản của tôn giáo gồm:","options":["Chức năng thế giới quan, chức năng điều chỉnh, chức năng tư duy logic.","Chức năng thế giới quan, chức năng điều chỉnh, chức năng liên kết.","Chức năng thế giới quan, chức năng liên kết, chức năng hiện thực.","Chức năng thế giới quan, chức năng liên kết, chức năng ảo tưởng."],"answer":1},{"id":53,"text":"Theo báo cáo của Trung tâm Nghiên cứu Pew (PRC) công bố ngày 09/6/2025, tôn giáo nào có số người tăng lên nhiều nhất trên thế giới trong giai đoạn 2010–2020?","options":["Phật giáo.","Kitô giáo.","Hồi giáo.","Ấn Độ giáo."],"answer":2},{"id":54,"text":"Theo báo cáo của Trung tâm Nghiên cứu Pew (PRC) công bố ngày 09/6/2025, người tự nhận mình theo Phật giáo chiếm khoảng bao nhiêu phần trăm dân số thế giới vào năm 2020?","options":["4,1%.","5,1%.","6,1%.","7,1%."],"answer":0},{"id":55,"text":"Theo quan điểm của chủ nghĩa Mác – Lênin về giải quyết vấn đề tôn giáo trong cách mạng xã hội chủ nghĩa, cần phân biệt rõ hai mặt:","options":["Chính trị và xã hội của tôn giáo.","Chính trị và tổ chức của tôn giáo.","Chính trị và tư tưởng của tôn giáo.","Chính trị và văn hóa của tôn giáo."],"answer":2},{"id":56,"text":"Âm mưu lợi dụng vấn đề dân tộc, tôn giáo chống phá cách mạng Việt Nam của các thế lực thù địch","options":["Lấy chống phá về dân tộc, tôn giáo làm hàng đầu.","Lấy chống phá về dân tộc, tôn giáo làm mũi nhọn.","Lấy chống phá về dân tộc, tôn giáo làm ngòi nổ.","Lấy chống phá về dân tộc, tôn giáo làm hậu thuẫn."],"answer":2},{"id":57,"text":"Theo tư tưởng Hồ Chí Minh, xây dựng khối đại đoàn kết toàn dân phải dựa trên nền tảng khối liên minh:","options":["Sĩ – Nông – Công – Thương dưới sự lãnh đạo của Đảng.","Sĩ – Nông – Công – Trí thức dưới sự lãnh đạo của Đảng.","Công – Nông – Trí thức dưới sự lãnh đạo của Đảng.","Công – Nông – Thương dưới sự lãnh đạo của Đảng."],"answer":2},{"id":58,"text":"Theo tư tưởng Hồ Chí Minh, khi dân tộc Việt Nam đã có độc lập, tự do, việc xây dựng quan hệ giữa các dân tộc phải theo tinh thần:","options":["Chỉ tập trung phát triển kinh tế giữa các dân tộc.","Xây dựng quan hệ riêng giữa từng dân tộc với Nhà nước.","Ưu tiên dân tộc có trình độ phát triển cao hơn.","Bình đẳng, đoàn kết, tôn trọng và giúp đỡ lẫn nhau cùng phát triển."],"answer":3},{"id":59,"text":"Tính chính trị của tôn giáo xuất hiện khi:","options":["Hình thành trong xã hội nguyên thủy.","Xã hội đã phân chia giai cấp.","Hình thành xã hội xã hội chủ nghĩa.","Hình thành xã hội tư bản chủ nghĩa."],"answer":1},{"id":60,"text":"Văn kiện Đại hội đại biểu toàn quốc lần thứ X của Đảng Cộng sản Việt Nam tiếp tục khẳng định:","options":["“Đồng bào tôn giáo là bộ phận quan trọng của khối đại đoàn kết dân tộc”.","“Đồng bào tôn giáo là bộ phận quan trọng của quần chúng nhân dân có cùng đức tin”.","“Đồng bào tôn giáo là bộ phận quan trọng của dân, do dân”.","“Đồng bào tôn giáo là bộ phận quan trọng của nhà nước xã hội chủ nghĩa”."],"answer":0},{"id":61,"text":"Chọn đáp án đúng để hoàn thành câu sau: “Đoàn kết thống nhất đã trở thành giá trị …(1)… truyền thống quý báu của dân tộc, là…(2)… để dân tộc ta tiếp tục xây dựng và phát triển đất nước”.","options":["(1) tinh thần; (2) động lực.","(1) tinh thần; (2) sức mạnh.","(1) văn hóa; (2) sức mạnh.","(1) văn hóa; (2) động lực."],"answer":1},{"id":62,"text":"Luật Tín ngưỡng, tôn giáo được Quốc hội khóa XVI thông qua vào ngày, tháng, năm nào?","options":["23/04/2026.","24/04/2026.","23/05/2026.","24/05/2026."],"answer":0},{"id":63,"text":"Luật Tín ngưỡng, tôn giáo được Quốc hội khóa XVI có hiệu lực vào ngày, tháng, năm nào?","options":["23/04/2027.","24/04/2027.","01/01/2027.","01/02/2027."],"answer":2},{"id":64,"text":"Hai cuộc bạo loạn ở Tây Nguyên xảy ra vào các năm:","options":["2001; 2002.","2001; 2003.","2001; 2004.","2001; 2005."],"answer":2},{"id":65,"text":"Nhận định nào sau đây là chính xác?","options":["Các dân tộc ở nước ta có quy mô dân số và trình độ phát triển còn hạn chế.","Các dân tộc ở nước ta có quy mô dân số và trình độ phát triển cao.","Các dân tộc ở nước ta có quy mô dân số và trình độ phát triển đồng đều.","Các dân tộc ở nước ta có quy mô dân số và trình độ phát triển không đồng đều."],"answer":3},{"id":66,"text":"Khi xảy ra “điểm nóng” tôn giáo, cần:","options":["Đưa ra quốc tế can thiệp.","Nghiên cứu, xây dựng kế hoạch cụ thể để xử lý.","Giải quyết kịp thời, không để lan rộng.","Phớt lờ thông tin."],"answer":2},{"id":67,"text":"Nguồn gốc tâm lý của tôn giáo là:","options":["Tình cảm sợ hãi, biết ơn, tôn kính.","Tham vọng chính trị.","Nhu cầu vật chất.","Tư tưởng cá nhân."],"answer":0},{"id":68,"text":"Theo tư tưởng Hồ Chí Minh, mối quan hệ giữa các dân tộc phải dựa trên nguyên tắc nào?","options":["Độc lập, tự chủ.","Bình đẳng, đoàn kết, tôn trọng, giúp đỡ nhau.","Hợp tác, phụ thuộc.","Ưu tiên dân tộc lớn."],"answer":1},{"id":69,"text":"Theo Lênin, liên hiệp công nhân tất cả các dân tộc nhằm mục tiêu gì?","options":["Thúc đẩy hợp tác quốc tế, đôi bên cùng có lợi.","Đoàn kết giai cấp công nhân để giải quyết vấn đề dân tộc, giai cấp.","Tăng cường giao lưu văn hóa, ổn định đời sống vật chất.","Cạnh tranh kinh tế, đảm bảo đời sống tinh thần."],"answer":1},{"id":70,"text":"Tôn giáo có tính lịch sử vì:","options":["Nó tồn tại độc lập với xã hội.","Nó không bao giờ thay đổi.","Nó do cá nhân sáng tạo.","Nó ra đời, tồn tại và biến đổi theo xã hội."],"answer":3},{"id":71,"text":"Theo chủ nghĩa Mác – Lênin, giải quyết vấn đề tôn giáo cần gắn với:","options":["Cải tạo tôn giáo, bãi bỏ tín ngưỡng, phát triển mạnh kinh tế thị trường lành mạnh.","Xây dựng chủ nghĩa tư bản, phát triển tôn giáo trên toàn thế giới.","Quá trình cải tạo xã hội cũ, xây dựng xã hội mới – xã hội xã hội chủ nghĩa.","Bãi bỏ tín ngưỡng, củng cố về đời sống vật chất, tin thần cho người dân."],"answer":2},{"id":72,"text":"Khái niệm pháp luật về bảo vệ môi trường là:","options":["Hệ thống các quy phạm pháp luật do Nhà nước ban hành hoặc thừa nhận nhằm điều chỉnh các quan hệ xã hội phát sinh trong hoạt động bảo vệ môi trường.","Hệ thống các quy định chỉ nhằm xử lý hành vi gây ô nhiễm môi trường của cá nhân và tổ chức.","Hệ thống các quy định về khai thác, sử dụng tài nguyên thiên nhiên phục vụ phát triển kinh tế.","Hệ thống các quy định chỉ điều chỉnh hoạt động thu gom, vận chuyển và xử lý chất thải."],"answer":0},{"id":73,"text":"Nguyên nhân khách quan chủ yếu dẫn đến môi trường bị phá hoại?","options":["Do chất thải của sinh vật thải ra môi trường.","Do sự “tác động quá mức” của con người đối với các thành phần cấu tạo nên môi trường tự nhiên.","Do con người khai thác động thực vật quá mức.","Do thảm hoạ từ thiên nhiên tàn phá môi trường."],"answer":3},{"id":74,"text":"Muốn bảo vệ môi trường, trước hết:","options":["Chỉ sử dụng lực lượng chuyên trách để xử lý tội phạm môi trường.","Ngừng mọi hoạt động khai thác tài nguyên thiên nhiên.","Chỉ tập trung khắc phục hậu quả sau khi ô nhiễm xảy ra.","Tác động đến con người bằng những chế tài nhất định để điều chỉnh hành vi."],"answer":3},{"id":75,"text":"Tội phạm về môi trường được qui định tại văn bản pháp lý nào?","options":["Hiến pháp sửa đổi năm 2013.","Luật Khoáng sản 2010.","Bộ luật Hình sự năm 2015 (sửa đổi, bổ sung năm 2017).","Pháp lệnh về bảo vệ môi trường."],"answer":2},{"id":76,"text":"Pháp luật quy định một số hình thức xử lý vi phạm trong lĩnh vực môi trường gồm:","options":["Xử lý hình sự; xử lý vi phạm hành chính; xử lý trách nhiệm dân sự trong bảo vệ môi trường.","Xử lý trách nhiệm dân sự trong khai thác tài nguyên; xử lý hình sự.","Xử lý vi phạm hành chính; xử lý trách nhiệm dân sự trong bảo vệ môi trường.","Xử lý hành chính; xử lý hình sự."],"answer":0},{"id":77,"text":"Các chế tài hình sự, hành chính, dân sự, kinh tế trong bảo vệ môi trường có tác dụng chủ yếu là:","options":["Ngăn chặn hành vi vi phạm và giáo dục công dân tôn trọng pháp luật về bảo vệ môi trường.","Chỉ định hướng hoạt động khai thác tài nguyên thiên nhiên.","Chỉ hạn chế hoạt động sản xuất, kinh doanh có sử dụng tài nguyên.","Thay thế hoàn toàn các biện pháp tuyên truyền, giáo dục về môi trường."],"answer":1},{"id":78,"text":"“Pháp luật quy định chức năng, nhiệm vụ, quyền hạn của các cơ quan, tổ chức, cá nhân tham gia bảo vệ môi trường”, được xác định là:","options":["Biện pháp phòng, chống vi phạm pháp luật về bảo vệ môi trường.","Vai trò của pháp luật trong công tác bảo vệ môi trường.","Chủ thể tham gia phòng, chống vi phạm pháp luật về bảo vệ môi trường.","Quan hệ phối hợp giữa các chủ thể trong phòng, chống vi phạm pháp luật về bảo vệ môi trường."],"answer":1},{"id":79,"text":"Điền từ còn thiếu vào khái niệm môi trường: “Môi trường là hệ thống các yếu tố vật chất tự nhiên và nhân tạo có tác động đối với………………. của con người và sinh vật”.","options":["“sự sinh tồn”.","“sự ổn định và phát triển”.","“sự tồn tại và phát triển”.","“sự tồn tại và phát triển bền vững”."],"answer":2},{"id":80,"text":"Một trong những nguyên nhân, điều kiện chủ quan của vi phạm pháp luật về bảo vệ môi trường?","options":["Công tác phối hợp giữa các lực lượng phòng, chống tội phạm về môi trường chưa chặt chẽ, chưa đồng bộ, kém hiệu quả.","Các cơ quan Nhà nước có thẩm quyền ban hành nhiều chính sách ưu đãi để phát triển kinh tế mà không quan tâm đến bảo vệ môi trường.","Nhận thức chưa cao về bảo vệ môi trường của một số bộ phận người dân, cơ quan quản lý nhà nước.","Các cơ quan chức năng chưa phát huy hết vai trò, trách nhiệm trong phòng, chống vi phạm pháp luật về bảo vệ môi trường."],"answer":3},{"id":81,"text":"Một trong những nội dung phòng, chống vi phạm pháp luật về bảo vệ môi trường là:","options":["Xác định và làm rõ các nguyên nhân, điều kiện của vi phạm pháp luật về bảo vệ môi trường.","Thanh tra, kiểm tra, giám sát các hoạt động về tài nguyên, khoáng sản.","Xây dựng các kế hoạch chủ động hạn chế các nguyên nhân, khắc phục các điều kiện.","Tổ chức lực lượng thực hiện các hoạt động khắc phục nguyên nhân của tội phạm về môi trường."],"answer":0},{"id":82,"text":"Nội dung nào sau đây không thuộc nhóm biện pháp phòng ngừa chung đối với vi phạm pháp luật về bảo vệ môi trường?","options":["Biện pháp kinh tế.","Biện pháp khoa học và công nghệ.","Điều tra, truy tố và xét xử một vụ án môi trường cụ thể.","Biện pháp pháp luật, tuyên truyền và giáo dục."],"answer":2},{"id":83,"text":"Một trong những vai trò của pháp luật trong công tác bảo vệ môi trường là:","options":["Xây dựng hệ thống quy chuẩn môi trường, tiêu chuẩn môi trường để bảo vệ môi trường.","Xác định động cơ phạm tội của mọi chủ thể.","Thay thế hoạt động quản lý nhà nước về môi trường.","Loại bỏ hoàn toàn nguy cơ ô nhiễm môi trường."],"answer":0},{"id":84,"text":"Nội dung nào không phải là trách nhiệm phòng, chống vi phạm pháp luật về môi trường của các nhà trường?","options":["Xử phạt vi phạm hành chính trên lĩnh vực bảo vệ môi trường.","Xây dựng đội tình nguyện vì môi trường, thành lập các câu lạc bộ vì môi trường.","Phối hợp với các cơ quan chuyên môn tổ chức các buổi tuyên truyền, tọa đàm trao đổi, các cuộc thi tìm hiểu về bảo vệ môi trường.","Xây dựng các phong trào bảo vệ môi trường và tổ chức các cuộc thi tìm hiểu về môi trường và pháp luật về bảo vệ môi trường trong nhà trường."],"answer":0},{"id":85,"text":"“Ý thức coi thường pháp luật, sống thiếu kỷ cương không tuân thủ các quy tắc, chuẩn mực xã hội cùng với việc ý thức sai lệch về cách thỏa mãn nhu cầu cá nhân” là:","options":["Nguyên nhân, điều khiện khách quan.","Nguyên nhân, điều kiện chủ quan.","Nguyên nhân thuộc về phía đối tượng vi phạm.","Nguyên nhân, điều kiện phạm tội."],"answer":2},{"id":86,"text":"Trách nhiệm của sinh viên trong phòng, chống vi phạm pháp luật về môi trường là:","options":["Nghiên cứu, điều tra và xử lý tội phạm về môi trường.","Sử dụng các cơ quan chuyên trách tiến hành hoạt động phòng, chống tội phạm.","Hướng dẫn, thanh tra công tác bảo vệ môi trường.","Xây dựng ý thức trách nhiệm trong các hoạt động bảo vệ môi trường."],"answer":3},{"id":87,"text":"Một trong những dấu hiệu pháp lý đặc trưng của tội phạm về môi trường là:","options":["Mặt chủ quan của tội phạm.","Yếu tố môi trường.","Mặt ý thức của cá nhân, pháp nhân thương mại.","Mặt khách quan của chủ thể."],"answer":0},{"id":88,"text":"Một trong những chủ thể của tội phạm về môi trường:","options":["Các cá nhân dưới 14 tuổi.","Người không đủ năng lực trách nhiệm hành vi.","Người không kiểm soát được hành vi.","Người đủ điều kiện năng lực hành vi."],"answer":3},{"id":89,"text":"Dùng các lợi ích vật chất để kích thích chủ thể thực hiện những hoạt động có lợi cho môi trường, bảo vệ môi trường và ngược lại xử lý, hạn chế lợi ích kinh tế của chủ thể vi phạm. Được xác định là biện pháp nào trong phòng, chống chung vi phạm pháp luật môi trường?","options":["Tổ chức - hành chính.","Khoa học - công nghệ.","Tuyên truyền, giáo dục.","Kinh tế."],"answer":3},{"id":90,"text":"Một trong những đặc điểm của phòng, chống vi phạm pháp luật về bảo vệ môi trường là:","options":["Các cơ quan chức năng chưa phát huy hết vai trò trách nhiệm.","Chủ thể tham gia rất đa dạng.","Trang bị cơ sở vật chất kỹ thuật cho lực lượng tham gia đấu tranh chưa bảo đảm.","Đội ngũ cán bộ, chiến sĩ chưa đủ biên chế ở các cấp Công an."],"answer":1},{"id":91,"text":"Luật Bảo vệ môi trường năm 2020 được Quốc hội thông qua vào ngày nào?","options":["17/11/2019.","17/11/2020.","01/01/2021.","01/01/2022."],"answer":1},{"id":92,"text":"Dấu hiệu pháp lý đặc trưng của tội phạm về môi trường được thể hiện dưới các yếu tố cấu thành tội phạm gồm:","options":["Mặt khách quan của tội phạm; chủ thể của tội phạm; mặt chủ quan của tội phạm; cố ý của khách thể.","Khách thể của tội phạm; mặt khách quan của tội phạm; cố ý của tội phạm; mặt chủ quan của tội phạm.","Khách thể của tội phạm; Mặt khách quan của tội phạm; Chủ thể của tội phạm; Mặt chủ quan của tội phạm.","Khách thể của tội phạm; Chủ thể của tội phạm; Mặt chủ quan của tội phạm; chủ quan của khách thể."],"answer":2},{"id":93,"text":"Trong các cơ quan bảo vệ pháp luật, lực lượng nào là lực lượng chính, tham gia trực tiếp, toàn diện vào phòng, chống tội phạm, vi phạm pháp luật về bảo vệ môi trường?","options":["Bộ đội biên phòng.","Quân đội nhân dân.","Công an nhân dân.","Dân quân tự vệ."],"answer":2},{"id":94,"text":"Phương án nào phản ánh đầy đủ biện pháp phòng, chống đối với vi phạm pháp luật về bảo vệ môi trường?","options":["Chỉ sử dụng biện pháp pháp luật và xử phạt.","Chỉ sử dụng biện pháp kinh tế và tuyên truyền.","Chỉ sử dụng khoa học - công nghệ để giám sát nguồn thải.","Kết hợp biện pháp pháp luật, kinh tế, tổ chức - hành chính, khoa học - công nghệ và tuyên truyền, giáo dục."],"answer":3},{"id":95,"text":"Nội dung nào không phải là nguyên nhân, điều kiện khách quan của vi phạm pháp luật về môi trường?","options":["Áp lực tăng trưởng kinh tế.","Cơ quan có liên quan chưa làm hết chức năng.","Nhiều chính sách ưu đãi để phát triển kinh tế nhưng không quan tâm đến bảo vệ môi trường.","Công tác quản lý nhà nước về môi trường."],"answer":1},{"id":96,"text":"Luật Bảo vệ môi trường năm 2020 có hiệu lực thi hành từ thời gian nào?","options":["01/01/2020.","01/01/2021.","01/01/2022.","01/07/2022."],"answer":2},{"id":97,"text":"Bộ luật Hình sự hiện hành, Văn bản hợp nhất 11/VBHN-VPQH năm 2025, theo Điều 244 thì hành vi nào sau đây không thuộc tội vi phạm quy định về bảo vệ động vật nguy cấp, quý, hiếm?","options":["Săn bắt động vật thuộc danh mục loài nguy cấp, quý, hiếm là dung các loại vũ khí hoặc phương tiện khác để bắt sống hoặc có thể bắn chết.","Giết là làm cho động vật nguy cấp, quý, hiếm hoang dã quý hiếm chết sau khi đã bắt được.","Phá hoại nơi cư ngụ của các loài thuỷ sản quý hiếm được bảo vệ theo quy định của Chính phủ.","Tàng trữ, cất giữ, cất giấu bất hợp pháp cá thể, bộ phận cơ thể không thể tách rời sự sống hoặc sản phẩm của động vật."],"answer":2},{"id":98,"text":"Theo Điều 243, Bộ luật hình sự hiện hành thì các hành vi đốt rừng, phá rừng và huỷ hoại rừng được xem là:","options":["Tội huỷ hoại rừng.","Tội khai thác rừng trái phép.","Tội vận chuyển gỗ trái phép.","Tội buôn bán gỗ trái phép."],"answer":0},{"id":99,"text":"“Nghiên cứu, rà soát, sửa đổi, bổ sung các văn bản pháp luật về bảo vệ môi trường trong lĩnh vực y tế, tạo hành lang pháp lý đầy đủ, vững chắc phục vụ công tác phòng ngừa vi phạm pháp luật môi trường” là trách nhiệm của chủ thể nào?","options":["Bộ Tư pháp.","Viện kiểm sát.","Quốc hội và Hội đồng nhân dân các cấp.","Bộ Tài nguyên và môi trường."],"answer":0},{"id":100,"text":"Luật bảo vệ môi trường năm 2020 quy định hình thức xử lý đối với cơ sở gây ô nhiễm môi trường nghiêm trọng là:","options":["Xử phạt vi phạm hành chính.","Xử lý hình sự.","Xử phạt vi phạm hành chính và đưa vào danh sách cơ sở gây ô nhiễm môi trường nghiêm trọng kèm theo biện pháp xử lý ô nhiễm môi trường.","Buộc ngừng hoạt động để khắc phục ô nhiễm."],"answer":2},{"id":101,"text":"Nội dung nào không phải là nguyên nhân, điều kiện khách quan của vi phạm pháp luật về bảo vệ môi trường?","options":["Công tác quản lý nhà nước về môi trường còn hạn chế.","Hệ thống văn bản pháp luật thiếu và chưa đồng bộ.","Áp lực tăng trưởng kinh tế ở địa phương.","Nhận thức chưa cao về bảo vệ môi trường của một số bộ phận người dân, cơ quan quản lý Nhà nước."],"answer":3},{"id":102,"text":"Chủ thể nào có thể bị truy cứu trách nhiệm hình sự về tội phạm môi trường?","options":["Cá nhân.","Pháp nhân thương mại.","Cả cá nhân và pháp nhân thương mại.","Cá nhân, pháp nhân thương mại và cơ quan hành chính nhà nước."],"answer":2},{"id":103,"text":"Theo Điều 63 Hiến pháp 2013 quy định Nhà nước phải:","options":["Chỉ tập trung phát triển kinh tế và môi trường Biển.","Có chính sách bảo vệ môi trường và tài nguyên thiên nhiên.","Cho phép mọi người tự xử lý chất thải cho phù hợp theo từng khu vực.","Có trách nhiệm bảo vệ môi trường, hạn chế can thiệp vào môi trường."],"answer":1},{"id":104,"text":"Công cụ quan trọng để điều chỉnh các quan hệ xã hội liên quan đến môi trường là:","options":["Pháp luật.","Đạo đức, pháp luật.","Truyền thống, đạo đức.","Truyền thống, kinh tế."],"answer":0},{"id":105,"text":"Một sinh viên xả rác bừa bãi trong khuôn viên trường là vi phạm ở mức nào?","options":["Vi phạm dân sự.","Tội phạm hình sự.","Vi phạm hành chính.","Không vi phạm."],"answer":2},{"id":106,"text":"Giải pháp bền vững nhất để bảo vệ môi trường lâu dài là:","options":["Ngừng sản xuất công nghiệp.","Tăng hình phạt tiền, nghiêm trọng có thể phạt tù.","Truyên truyền giáo dục cho học sinh, sinh viên.","Nâng cao ý thức, giáo dục cộng đồng."],"answer":3},{"id":107,"text":"Vi phạm hành chính về môi trường khác với tội phạm về môi trường ở điểm nào?","options":["Không gây hại đến môi trường.","Không phải là hành vi nguy hiểm cho xã hội ở mức độ tội phạm.","Do người dưới 18 tuổi thực hiện.","Không bị xử lý."],"answer":1},{"id":108,"text":"Một trong những nội dung cơ bản của pháp luật về bảo đảm trật tự, an toàn giao thông là:","options":["Các văn bản quy phạm pháp luật do Chính phủ ban hành có liên quan đến bảo đảm trật tự, an toàn giao thông.","Các văn bản quy phạm pháp luật do Chủ tịch nước ban hành có liên quan đến bảo đảm trật tự, an toàn giao thông.","Các văn bản quy phạm pháp luật do Bộ Công an ban hành có liên quan đến bảo đảm trật tự, an toàn giao thông.","Các văn bản quy phạm pháp luật do Quốc hội ban hành có liên quan đến bảo đảm trật tự, an toàn giao thông."],"answer":3},{"id":109,"text":"Vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông có mấy dạng?","options":["1","2","3","4"],"answer":1},{"id":110,"text":"Một trong những nguyên nhân, điều kiện của tình hình vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông là:","options":["Tác động tiêu cực của các yếu tố do con người, môi trường đối với người tham gia giao thông.","Tác động tiêu cực của các yếu tố thiên nhiên, con người đối với người tham gia giao thông.","Tác động tiêu cực của các yếu tố thiên nhiên, môi trường đối với người tham gia giao thông.","Tác động tiêu cực của các yếu tố môi trường đối với người tham gia giao thông."],"answer":2},{"id":111,"text":"Một trong các dấu hiệu cơ bản của vi phạm hành chính xảy ra trong bảo đảm trật tự, an toàn giao thông là:","options":["Tính trái pháp luật về bảo đảm trật tự, an toàn giao thông.","Tính trái pháp luật về bảo đảm trật tự, an toàn xã hội.","Tính trái pháp luật về bảo đảm an toàn phương tiện giao thông.","Tính trái pháp luật về bảo đảm an toàn người tham gia giao thông."],"answer":0},{"id":112,"text":"Một trong những chủ thể và mối quan hệ phối hợp trong thực hiện phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông là:","options":["Các cơ quan bảo vệ pháp luật (Các cơ quan Công an, Tòa án).","Các cơ quan bảo vệ pháp luật (Các cơ quan Công an).","Các cơ quan bảo vệ pháp luật (Các cơ quan Công an, Viện kiểm sát).","Các cơ quan bảo vệ pháp luật (Các cơ quan Công an, Viện kiểm sát, Tòa án)."],"answer":3},{"id":113,"text":"Một trong những chủ thể và mối quan hệ phối hợp trong thực hiện phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông là:","options":["Quốc hội và Ủy ban Nhân dân các cấp.","Quốc hội và Hội đồng Nhân dân các cấp.","Chính phủ và Ủy ban Mặt trận Tổ quốc Việt Nam.","Chính phủ và Hội đồng Nhân dân các cấp."],"answer":1},{"id":114,"text":"Nghị định số 168/2024/NĐ- của Chính phủ quy định chủ yếu về:","options":["Xử phạt vi phạm hành chính về trật tự, an toàn giao thông đường bộ; trừ điểm, phục hồi điểm giấy phép lái xe.","Xử phạt vi phạm hành chính trong lĩnh vực hàng hải.","Quản lý hoạt động hàng không dân dụng.","Quản lý kết cấu hạ tầng đường sắt quốc gia."],"answer":0},{"id":115,"text":"Các tội phạm xâm phạm an toàn giao thông là những hành vi nguy hiểm cho xã hội được quy định trong Bộ Luật hình sự 2017 sửa đổi, bổ sung một số điều của Bộ Luật hình sự số 100/2015/QH13 từ:","options":["Điều 260 đến Điều 280.","Điều 260 đến Điều 282.","Điều 260 đến Điều 284.","Điều 260 đến Điều 286."],"answer":2},{"id":116,"text":"Nghị định số 168/2024/NĐ-CP của Chính phủ được ban hành thời gian nào?","options":["25/12/2024.","26/12/2024.","27/12/2024.","01/01/2025."],"answer":1},{"id":117,"text":"Luật Trật tự, an toàn giao thông đường bộ số 36/2024/QH15 được Quốc hội khóa XV thông qua thời gian nào?","options":["27/06/2024.","26/06/2024.","27/07/2024.","26/07/2024."],"answer":0},{"id":118,"text":"Nghị định số 151/2024/NĐ-CP, được sửa đổi, bổ sung bởi Nghị định số 184/2025/NĐ-CP và Nghị định số 236/2026/NĐ-CP, tập trung quy định về:","options":["Người, phương tiện, giấy phép lái xe và các điều kiện bảo đảm trật tự, an toàn giao thông.","Xử phạt vi phạm hành chính, trừ điểm và phục hồi điểm giấy phép lái xe.","Quản lý, khai thác kết cấu hạ tầng, tổ chức giao thông và hoạt động đường bộ.","Điều kiện kinh doanh dịch vụ kiểm định xe cơ giới, tổ chức đăng kiểm và niên hạn sử dụng xe cơ giới."],"answer":0},{"id":119,"text":"Nghị định số 168/2024/NĐ-CP của Chính phủ được sửa đổi, bổ sung bởi:","options":["Nghị định số 184/2025/NĐ-CP.","Nghị định số 220/2026/NĐ-CP.","Nghị định số 238/2026/NĐ-CP.","Nghị định số 241/2026/NĐ-CP."],"answer":2},{"id":120,"text":"Pháp luật về bảo đảm trật tự, an toàn giao thông là một bộ phận của:","options":["Hệ thống pháp luật hành chính của Đảng.","Hệ thống pháp luật hành chính Nhà nước.","Hệ thống pháp luật hành chính của Cục Cảnh sát giao thông.","Hệ thống pháp luật của Bộ Công an."],"answer":1},{"id":121,"text":"Hệ thống các văn bản quy phạm pháp luật về bảo đảm trật tự, an toàn giao thông ban hành nhằm?","options":["Điều chỉnh các quan hệ xã hội phát sinh trong quá trình tổ chức hoạt động chấp hành của các cơ quan quản lý nhà nước, tổ chức xã hội và công dân trên lĩnh vực bảo đảm trật tự, an toàn giao thông.","Điều chỉnh các quan hệ xã hội phát sinh trong quá trình thực hiện hoạt động điều hành của các cơ quan quản lý nhà nước, tổ chức xã hội và công dân trên lĩnh vực bảo đảm trật tự, an toàn giao thông.","Điều chỉnh các quan hệ xã hội phát sinh trong quá trình tổ chức, thực hiện hoạt động chấp hành và điều hành của các cơ quan quản lý nhà nước, tổ chức xã hội và công dân trên lĩnh vực bảo đảm trật tự, an toàn giao thông.","Điều chỉnh các quan hệ xã hội phát sinh trong quá trình tổ chức, thực hiện của các cơ quan quản lý nhà nước, công dân trên lĩnh vực bảo đảm trật tự, an toàn giao thông."],"answer":2},{"id":122,"text":"Một trong những vai trò của pháp luật về bảo đảm trật tự, an toàn giao thông là:","options":["Công cụ pháp lý quan trọng để thực hiện chức năng quản lý nhà nước về bảo đảm trật tự an toàn giao thông, trật tự an toàn xã hội.","Cơ sở, công cụ pháp lý quan trọng để thực hiện chức năng quản lý nhà nước về bảo đảm trật tự, an toàn giao thông, trật tự an toàn xã hội.","Cơ sở, công cụ pháp lý quan trọng để thực hiện chức năng Nhà nước về bảo đảm trật tự an toàn giao thông.","Công cụ pháp lý để thực hiện chức năng quản lý nhà nước về bảo đảm trật tự an toàn giao thông."],"answer":1},{"id":123,"text":"Pháp luật về bảo đảm trật tự, an toàn giao thông là ý chí của:","options":["Nhà nước để chỉ đạo và tổ chức thực hiện bảo đảm trật tự, an toàn giao thông.","Công an nhân dân để chỉ đạo và tổ chức thực hiện bảo đảm trật tự, an toàn giao thông.","Quân đội nhân dân để chỉ đạo và tổ chức thực hiện bảo đảm trật tự, an toàn giao thông.","Cảnh sát giao thông để chỉ đạo và tổ chức thực hiện bảo đảm trật tự, an toàn giao thông."],"answer":0},{"id":124,"text":"Tổ chức nào sau đây là chủ thể trong thực hiện phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông?","options":["Các tổ chức xã hội và tổ chức quần chúng tự quản; cơ quan quản lý kinh tế, giao thông, văn hóa, giáo dục, dịch vụ, du lịch; công dân.","Các cơ quan quản lý kinh tế, giao thông, văn hóa, giáo dục, dịch vụ, du lịch.","Cơ quan quản lý giao thông, văn hóa, giáo dục, du lịch; công dân.","Các tổ chức xã hội và tổ chức quần chúng tự quản; cơ quan quản lý kinh tế, giao thông."],"answer":1},{"id":125,"text":"Một trong những nguyên nhân, điều kiện của tình hình vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông là:","options":["Sự không tương thích giữa các phương tiện tham gia giao thông.","Sự không tương thích giữa các yếu tố cơ bản cấu thành hoạt động giao thông vận tải quốc gia.","Sự không tương thích giữa các yếu tố cơ bản cấu thành hạ tầng giao thông vận tải quốc gia.","Sự không tương thích trong hoạt động giao thông vận tải quốc gia."],"answer":1},{"id":126,"text":"Một trong những vai trò của pháp luật về bảo đảm trật tự, an toàn giao thông là:","options":["Quy định của Nhà nước để chỉ đạo và tổ chức thực hiện bảo đảm trật tự, an toàn giao thông.","Hoạt động của Nhà nước để chỉ đạo và tổ chức thực hiện bảo đảm trật tự, an toàn giao thông.","Ý chí của Nhà nước để chỉ đạo và tổ chức thực hiện bảo đảm trật tự, an toàn giao thông.","Hành động của Nhà nước để chỉ đạo và tổ chức thực hiện bảo đảm trật tự, an toàn giao thông."],"answer":2},{"id":127,"text":"Các dấu hiệu pháp lý của tội phạm an toàn giao thông là:","options":["Khách thể; mặt khách quan; chủ thể; mặt chủ quan.","Khách thể; khách quan; chủ thể; mặt chủ quan.","Khách thể; khách quan; mặt chủ thể; mặt chủ quan.","Khách thể; mặt khách quan; mặt chủ thể; chủ quan."],"answer":0},{"id":128,"text":"Một trong những nội dung, biện pháp phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông là:","options":["Tuyên truyền, giáo dục pháp luật về bảo đảm trật tự, an toàn giao thông để nâng cao ý thức chấp hành pháp luật về bảo đảm trật tự, an toàn giao thông cho người dân.","Tuyên truyền, phổ biến về bảo đảm trật tự, an toàn giao thông để nâng cao ý thức chấp hành pháp luật về bảo đảm trật tự, an toàn giao thông cho người dân.","Phổ biến, giáo dục pháp luật về bảo đảm trật tự, an toàn giao thông để nâng cao ý thức chấp hành pháp luật về bảo đảm trật tự, an toàn giao thông cho người dân.","Tuyên truyền, phổ biến, giáo dục pháp luật về bảo đảm trật tự, an toàn giao thông để nâng cao ý thức chấp hành pháp luật về bảo đảm trật tự, an toàn giao thông cho người dân."],"answer":3},{"id":129,"text":"Điền từ còn thiếu vào câu sau: Vi phạm hành chính xảy ra trong lĩnh vực bảo đảm trật tự, an toàn giao thông là hành vi có lỗi do …….., …….. thực hiện, vi phạm quy định của pháp luật về bảo đảm trật tự, an toàn giao thông mà không phải là tội phạm và theo quy định của pháp luật phải bị xử phạt vi phạm hành chính.","options":["cá nhân, hộ gia đình","cá nhân, tập thể","cá nhân, tổ chức","cá nhân, cộng đồng"],"answer":2},{"id":130,"text":"Một trong những nội dung, biện pháp phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông là:","options":["Tham mưu, đề xuất với Nhà nước xây dựng và hoàn thiện hệ thống các văn bản pháp luật phục vụ phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông.","Tham mưu, đề xuất với Cảnh sát giao thông xây dựng và hoàn thiện hệ thống các văn bản pháp luật phục vụ phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông.","Tham mưu, đề xuất với Mặt trận Tổ quốc xây dựng và hoàn thiện hệ thống các văn bản pháp luật phục vụ phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông.","Tham mưu, đề xuất với Nhân dân xây dựng và hoàn thiện hệ thống các văn bản pháp luật phục vụ phòng, chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông."],"answer":0},{"id":131,"text":"Điền từ còn thiếu vào câu sau: “Đấu tranh chống vi phạm pháp luật về bảo đảm trật tự, an toàn giao thông là ………. của các cơ quan quản lý nhà nước có thẩm quyền căn cứ vào các quy định của pháp luật, tiến hành tổng hợp các biện pháp theo quy định để chủ động nắm tình hình, phát hiện những hành vi vi phạm pháp luật…”.","options":["hành động","kế hoạch","chủ trương","hoạt động"],"answer":3},{"id":132,"text":"Nghị định 168/2024/NĐ-CP của Chính phủ quy định về xử phạt vi phạm hành chính trong lĩnh vực trật tự, an toàn giao thông đường bộ. Người đang điều khiển xe mô tô, xe gắn máy sử dụng thiết bị âm thanh, trừ thiết bị trợ thính, bị phạt:","options":["Từ 400.000 đến 600.000 đồng.","Từ 600.000 đến 800.000 đồng.","Từ 800.000 đến 1.000.000 đồng.","Từ 1.000.000 đến 2.000.000 đồng."],"answer":2},{"id":133,"text":"Nghị định 168/2024/NĐ-CP của Chính phủ quy định về xử phạt vi phạm hành chính trong lĩnh vực trật tự, an toàn giao thông đường bộ. Người điều khiển xe mô tô, xe gắn máy lạng lách, đánh võng trên đường bộ có thể bị phạt:","options":["Từ 2.000.000 đến 4.000.000 đồng.","Từ 4.000.000 đến 6.000.000 đồng.","Từ 6.000.000 đến 8.000.000 đồng.","Từ 8.000.000 đến 10.000.000 đồng."],"answer":3},{"id":134,"text":"Nghị định 168/2024/NĐ-CP của Chính phủ quy định về xử phạt vi phạm hành chính trong lĩnh vực trật tự, an toàn giao thông đường bộ. Người điều khiển xe mô tô, xe gắn máy có nồng độ cồn chưa vượt quá 50 mg/100 ml máu hoặc chưa vượt quá 0,25 mg/lít khí thở bị phạt tiền:","options":["Từ 1.000.000 đến 2.000.000 đồng.","Từ 2.000.000 đến 3.000.000 đồng.","Từ 3.000.000 đến 5.000.000 đồng.","Từ 6.000.000 đến 8.000.000 đồng."],"answer":2},{"id":135,"text":"Nghị định 168/2024/NĐ-CP của Chính phủ quy định về xử phạt vi phạm hành chính trong lĩnh vực trật tự, an toàn giao thông đường bộ. Người điều khiển xe mô tô, xe gắn máy không chấp hành hiệu lệnh của đèn tín hiệu giao thông có thể bị phạt:","options":["Từ 400.000 đến 600.000 đồng.","Từ 600.000 đến 800.000 đồng.","Từ 2.000.000 đến 4.000.000 đồng.","Từ 4.000.000 đến 6.000.000 đồng."],"answer":3},{"id":136,"text":"Nghị định 168/2024/NĐ-CP của Chính phủ quy định về xử phạt vi phạm hành chính trong lĩnh vực trật tự, an toàn giao thông đường bộ. Người điều khiển xe mô tô, xe gắn máy chở từ 03 người trở lên trên xe có thể bị phạt:","options":["Từ 400.000 đến 600.000 đồng.","Từ 600.000 đến 800.000 đồng.","Từ 800.000 đến 1.000.000 đồng.","Từ 1.000.000 đến 2.000.000 đồng."],"answer":1},{"id":137,"text":"Nghị định 168/2024/NĐ-CP của Chính phủ quy định về xử phạt vi phạm hành chính trong lĩnh vực trật tự, an toàn giao thông đường bộ. Người điều khiển xe mô tô, xe gắn máy không đội mũ bảo hiểm hoặc đội mũ nhưng không cài quai đúng quy cách bị phạt ở mức:","options":["Từ 100.000 đến 200.000 đồng.","Từ 200.000 đến 300.000 đồng.","Từ 300.000 đến 400.000 đồng.","Từ 400.000 đến 600.000 đồng."],"answer":3},{"id":138,"text":"Nghị định số 168/2024/NĐ-CP được Chính phủ có hiệu lực từ khi nào?","options":["15/02/2024.","01/01/2025.","01/8/2024.","01/02/2024."],"answer":1},{"id":139,"text":"Nghị định 168/2024/NĐ-CP áp dụng đối với những đối tượng nào sau đây?","options":["Chỉ áp dụng cho người Việt Nam.","Chỉ áp dụng cho cơ quan nhà nước.","Áp dụng cho cá nhân, tổ chức Việt Nam và nước ngoài có hành vi vi phạm hành chính trong lĩnh vực giao thông đường bộ.","Chỉ áp dụng cho người điều khiển ô tô."],"answer":2},{"id":140,"text":"Theo Nghị định 168/2024/NĐ-CP của Chính phủ quy định về xử phạt vi phạm hành chính đối người điều khiển xe máy không bật đèn chiếu sáng khi trời tối hoặc khi có sương mù, mưa lớn bị phạt:","options":["100.000 – 200.000 đồng.","200.000 – 400.000 đồng.","500.000 – 700.000 đồng.","1.000.000 – 2.000.000 đồng."],"answer":1},{"id":141,"text":"Theo Nghị định 168/2024/NĐ-CP của Chính phủ quy định về xử phạt vi phạm hành chính đối với chủ xe mô tô thay đổi kích thước, kết cấu, hình dáng không đúng thiết kế của nhà sản xuất sẽ bị phạt:","options":["300.000 – 400.000 đồng, buộc khôi phục nguyên trạng.","500.000 – 700.000 đồng, buộc khôi phục nguyên trạng.","1.000.000 – 2.000.000 đồng, buộc khôi phục nguyên trạng.","3.000.000 đồng, buộc khôi phục nguyên trạng."],"answer":2},{"id":142,"text":"Theo Nghị định 168/2024/NĐ-CP của Chính phủ quy định về xử phạt vi phạm hành chính đối với hành vi chở theo 02 người trên xe, trừ trường hợp chở người bệnh đi cấp cứu, trẻ em dưới 12 tuổi, người già yếu hoặc người khuyết tật, áp giải người có hành vi vi phạm pháp luật xử phạt:","options":["100.000 – 200.000 đồng, trừ 2 điểm GPLX.","200.000 – 300.000 đồng, trừ 2 điểm GPLX.","300.000 – 400.000 đồng, trừ 2 điểm GPLX.","400.000 – 600.000 đồng, trừ 2 điểm GPLX."],"answer":3},{"id":143,"text":"Nhân phẩm là:","options":["Phẩm chất, giá trị của một con người cụ thể và được pháp luật bảo vệ.","Phẩm chất của một con người cụ thể và được pháp luật bảo vệ.","Phẩm chất của mọi người và được pháp luật bảo vệ.","Giá trị của một con người cụ thể và được pháp luật bảo vệ."],"answer":0},{"id":144,"text":"Điền vào chỗ trống sao cho phù hợp với khái niệm: “Danh dự là sự coi trọng của dư luận xã hội, dựa trên giá trị ……….., đạo đức tốt đẹp và là cái nhằm mang lại danh dự, nhằm tỏ rõ sự kính trọng của xã hội, của tập thể”.","options":["“lý tưởng”.","“vật chất”.","“tinh thần”.","“niềm tin”."],"answer":2},{"id":145,"text":"Có bao nhiêu loại tội phạm xúc phạm đến danh dự nhân phẩm của người khác?","options":["2 loại.","3 loại.","4 loại.","5 loại."],"answer":2},{"id":146,"text":"Công cụ hữu hiệu nhất để bảo vệ quyền con người là:","options":["Hệ thống chính trị.","Hệ thống pháp luật.","Các tổ chức xã hội.","Chuẩn mực đạo đức."],"answer":1},{"id":147,"text":"Việc áp dụng các biện pháp mang tính chuyên môn, nghiệp vụ của từng ngành, từng lực lượng, trong đó Công an nhân dân giữ vai trò nòng cốt, được xác định là:","options":["Phòng ngừa xã hội.","Phòng ngừa tình huống.","Phòng ngừa chung.","Phòng ngừa riêng."],"answer":3},{"id":148,"text":"“Mọi người có quyền bất khả xâm phạm về thân thể, được pháp luật bảo hộ về sức khỏe, danh dự và nhân phẩm; không bị tra tấn, bạo lực, truy bức, nhục hình hay bất kỳ hình thức đối xử nào khác xâm phạm thân thể, sức khoẻ, xúc phạm danh dự, nhân phẩm”. Được quy định tại:","options":["Điều 19 Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam năm 2013.","Điều 20 Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam năm 2013.","Điều 21 Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam năm 2013.","Điều 22 Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam năm 2013."],"answer":1},{"id":149,"text":"Hành vi xâm phạm nhân phẩm, danh dự của con người là:","options":["Làm cho người đó được coi trọng, tín nhiệm trong gia đình và xã hội.","Làm cho người đó ít được coi trọng, tín nhiệm trong gia đình và xã hội.","Làm cho người đó bị xúc phạm, coi thường, khinh rẻ trong gia đình và xã hội.","Làm cho người đó thường chỉ bị xúc phạm, coi thường trong phạm vi cơ quan."],"answer":2},{"id":150,"text":"Phòng ngừa tội phạm xâm phạm danh dự nhân phẩm của con người là việc của:","options":["Cơ quan nhà nước, các tổ chức tôn giáo, tín ngưỡng.","Cơ quan nhà nước, các tổ chức xã hội và công dân.","Cơ quan công quyền, các tổ chức tôn giáo.","Cơ quan nhà nước, các tổ chức xã hội."],"answer":1},{"id":151,"text":"Hành vi nào dưới đây không phải là hành vi xúc phạm đến danh dự nhân phẩm người khác?","options":["Dùng hành động làm tổn hại đến đến thể chất và tinh thần của người khác.","Dùng những lời lẽ hoặc hành động có tính chất thóa mạ, khinh bỉ để làm nhục người khác.","Gán một sự kiện xấu xa cho người khác làm cho xã hội đánh giá sai hoặc hình dung sai về người đó.","Thấy người khác gặp khó khăn nhưng cố tình không giúp đỡ họ làm cho họ buồn bã."],"answer":3},{"id":152,"text":"Chủ thể của các tội xâm phạm danh dự, nhân phẩm của con người là:","options":["Người có năng lực trách nhiệm hình sự và đạt độ tuổi nhất định theo quy định của pháp luật.","Mọi cá nhân không phân biệt độ tuổi.","Chỉ người có chức vụ, quyền hạn.","Chỉ người từ đủ 18 tuổi trở lên."],"answer":0},{"id":153,"text":"Theo Bộ Luật hình sự 2017 sửa đổi, bổ sung một số điều của Bộ Luật hình sự số 100/2015/QH13, quy định độ tuổi chịu trách nhiệm hình sự:","options":["Người đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự và người chưa đủ 14 tuổi không chịu trách nhiệm hình sự.","Người đủ 14 đến 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm.","Người từ đủ 14 tuổi trở lên, nhưng chưa đủ 16 tuổi phải chịu trách nhiệm hình sự về tội phạm rất nghiêm trọng và tội phạm đặc biệt nghiêm trọng.","Người đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm, ngoài ra người từ đủ 15 đến 16 tuổi phải chịu trách nhiệm hình sự về tội phạm rất nghiêm trọng."],"answer":2},{"id":154,"text":"Theo quy định pháp luật Hình sự Việt Nam hiện nay, các tội xâm phạm danh dự nhân phẩm của con người gồm:","options":["Các tội xâm phạm tình dục, các tội mua bán người và tội buôn lậu.","Các tội xâm phạm tình dục, các tội mua bán người và các tội cướp đoạt tài sản.","Các tội xâm phạm tình dục, các tội mua bán người và các tội làm nhục người khác.","Các tội xâm phạm tình dục, các tội mua bán người và các tội làm nhục người khác, nhóm tội khác."],"answer":3},{"id":155,"text":"Nhóm các tội phạm làm nhục người khác gồm:","options":["Tội làm nhục người khác; Tội vu khống; Tội hành hạ người khác.","Tội làm nhục người khác; Tội vu khống; Tội chống đối.","Tội làm nhục người khác; Tội đánh tráo người dưới 1 tuổi; Tội hành hạ người khác.","Tội cưởng dâm; Tội vu khống; Tội hành hạ người khác."],"answer":0},{"id":156,"text":"Theo Điều 141 đến Điều 147, Bộ Luật hình sự năm 2015 (sửa đổi, bổ sung năm 2017). Nhóm tội xâm phạm tình dục có bao nhiêu tội danh","options":["5 tội danh.","6 tội danh.","7 tội danh.","8 tội danh."],"answer":2},{"id":157,"text":"Lực lượng trực tiếp tổ chức, triển khai các hoạt động về phòng, chống tội phạm xâm phạm nhân phẩm, danh dự của con người là?","options":["Quân đội nhân dân.","Bộ đội biên phòng.","Lực lượng Hải quân.","Công an nhân dân."],"answer":3},{"id":158,"text":"Trường hợp nào sau đây là tình tiết định khung tăng nặng của Tội lây truyền HIV cho người khác?","options":["Đối với người đủ 18 tuổi.","Đối với người quen biết.","Đối với phụ nữ mà biết là có thai.","Đối với người có tài sản lớn."],"answer":2},{"id":159,"text":"Theo Bộ Luật hình sự năm 2015 (sửa đổi, bổ sung năm 2017). Nhóm các tội phạm mua bán người gồm các tội nào?","options":["Tội mua bán người; Tội mua bán người dưới 16 tuổi; Tội đánh tráo người dưới 1 tuổi; Tội chiếm đoạt người dưới 16 tuổi; Tội mua bán, tội dâm ô.","Tội mua bán người; Tội mua bán người dưới 16 tuổi; Tội đánh tráo người dưới 1 tuổi; Tội chiếm đoạt người dưới 16 tuổi; Tội mua bán, chiếm đoạt mô hoặc bộ phận cơ thể người.","Tội mua bán người; Tội mua bán người dưới 16 tuổi; Tội hiếp dâm; Tội chiếm đoạt người dưới 16 tuổi; Tội mua bán, chiếm đoạt mô hoặc bộ phận cơ thể người.","Tội mua bán người ; Tội mua bán người dưới 16 tuổi; Tội đánh tráo người dưới 1 tuổi; Tội dâm ô; Tội mua bán, chiếm đoạt mô hoặc bộ phận cơ thể người."],"answer":1},{"id":160,"text":"Các tội xâm phạm nhân phẩm, danh dự của người khác là những hành vi nguy hiểm cho xã hội được quy định trong:","options":["Pháp lệnh Hình sự.","Bộ luật Hành chính.","Bộ luật Hình sự.","Bộ luật Dân sự."],"answer":2},{"id":161,"text":"Cơ quan nào chịu trách nhiệm chủ động, kịp thời ban hành các đạo luật, Nghị quyết về phòng, chống tội phạm xâm phạm nhân phẩm, danh dự của con người?","options":["Chủ tịch nước Cộng hòa xã hội chủ nghĩa Việt Nam.","Chính phủ và Ủy ban nhân các cấp.","Công an, Viện kiểm sát, Tòa án nhân dân.","Quốc hội, Hội đồng nhân dân các cấp."],"answer":3},{"id":162,"text":"Cơ quan nào chịu trách nhiệm cụ thể hóa các Chỉ thị, Nghị quyết của Đảng thành những văn bản pháp quy hướng dẫn, tổ chức các lực lượng về phòng, chống tội phạm xâm phạm, danh dự của con người?","options":["Viện kiểm sát, Tòa án nhân dân, Hội đồng nhân dân các cấp.","Công an, Viện kiểm sát, Tòa án nhân dân.","Chính phủ và Ủy ban nhân các cấp.","Quốc hội, Hội đồng nhân dân các cấp."],"answer":2},{"id":163,"text":"Cơ quan nào chịu trách nhiệm: kiểm sát việc tuân theo pháp luật đối với các hoạt động điều tra, xét xử, thi hành án, giam giữ, giáo dục, cải tạo phạm nhân, giữ quyền công tố trong phòng, chống tội phạm xâm phạm nhân phẩm, danh dự của con người?","options":["Viện kiểm sát nhân dân.","Tòa án nhân dân.","Công an nhân dân.","Hội đồng nhân dân các cấp."],"answer":0},{"id":164,"text":"Cơ quan nào thông qua hoạt động xét xử các vụ án đảm bảo công minh, đúng pháp luật; phát hiện những nguyên nhân, điều kiện của tội phạm để Chính phủ, các ngành, các cấp kịp thời có biện pháp ngăn chặn, loại trừ tội xâm phạm nhân phẩm, danh dự của con người?","options":["Tòa án nhân dân.","Quân đội nhân dân.","Công an nhân dân.","Viện kiểm sát nhân dân."],"answer":0},{"id":165,"text":"Phòng ngừa tội phạm xâm phạm danh dự nhân phẩm của con người nhằm:","options":["Hạn chế một phần nào đó về một số yếu tố có khả năng xảy ra một số loại tội phạm.","Khắc phục những nguyên nhân, điều kiện của tình trạng phạm tội nhằm ngăn chặn, hạn chế và làm giảm từng bước, tiến tới loại trừ tội phạm ra khỏi đời sống xã hội.","Đấu tranh loại bỏ tội phạm ngay từ đầu, bắt giữ, xét xử tạm giam đúng người đúng tội.","Loại bỏ những điều kiện của tội phạm, đấu tranh triệt phá các ổ tội phạm, giam giữ cải tạo, tái hòa nhập cộng đồng."],"answer":1},{"id":166,"text":"Phòng ngừa chung trong phòng chống tội phạm xâm hại danh dự, nhân phẩm là tổng hợp các biện pháp về:","options":["Chính trị, kinh tế, văn hoá, pháp luật, giáo dục.","Tôn giáo, kinh tế, văn hoá, pháp luật.","Chính trị, ngoại giao, văn hoá, giáo dục.","Tôn giáo, kinh tế, văn hoá, giáo dục."],"answer":0},{"id":167,"text":"Cơ quan nào phối hợp, hỗ trợ chính quyền địa phương, các cơ quan chuyên môn soạn thảo, tham gia kế hoạch phòng ngừa tội phạm. Tuyên truyền cho hội viên thấy được tính chất, thủ đoạn hoạt động của tội phạm nhằm nâng cao ý thức cảnh giác?","options":["Hội đồng nhân dân các cấp.","Các cơ quan bảo vệ pháp luật: Công an, Viện kiểm sát, Toà án.","Ủy ban nhân dân.","Các tổ chức xã hội, các tổ chức quần chúng tự quản."],"answer":3},{"id":168,"text":"Trong công tác phòng chống tội phạm xâm phạm danh dự nhân phẩm: “Phát hiện, khắc phục, hạn chế và đi đến thủ tiêu các hiện tượng xã hội tiêu cực là những nguyên nhân, điều kiện của tình trạng phạm tội và phạm tội cụ thể.” Được xác định là:","options":["Phương hướng.","Biện pháp.","Quan điểm.","Mục đích."],"answer":0},{"id":169,"text":"Theo Bộ Luật hình 2015 (sửa đổi, bổ sung năm 2017). Nhóm các tội phạm tình dục gồm:","options":["Tội hiếp dâm; Tội cưỡng dâm; Tội dâm ô với người dưới 16 tuổi; Tội giao cấu hoặc thực hiện hành vi quan hệ tình dục khác với người từ đủ 13 tuổi đến dưới 16 tuổi; Tội sử dụng người dưới 16 tuổi vào mục đích khiêu dâm.","Tội hiếp dâm; Tội cưỡng dâm; Tội dâm ô với người dưới 16 tuổi; Tội giao cấu hoặc thực hiện hành vi quan hệ tình dục khác với người từ đủ 13 tuổi đến dưới 16 tuổi; tội mua bán người.","Tội hiếp dâm; Tội cưỡng dâm; Tội dâm ô với người dưới 16 tuổi; Thực hiện hành vi quan hệ tình dục khác với người từ đủ 13 tuổi đến dưới 16 tuổi; Tội chống người thi hành công vụ.","Tội hiếp dâm; Tội cưỡng dâm; Tội vu khống người khác; Tội giao cấu hoặc thực hiện hành vi quan hệ tình dục khác với người từ đủ 13 tuổi đến dưới 16 tuổi; Tội sử dụng người dưới 16 tuổi vào mục đích khiêu dâm."],"answer":0},{"id":170,"text":"Trong dấu hiệu pháp lý của các tội xâm phạm danh dự, nhân phẩm của con người. Chủ thể của tội phạm là:","options":["Người có năng lực trách nhiệm hình sự.","Người hoạt động trong các cơ quan hành chính sự nghiệp.","Người không đủ năng lực trách nhiệm hình sự.","Người có trình độ học vấn cao."],"answer":0},{"id":171,"text":"Chủ thể hoạt động phòng chống tội phạm xâm phạm danh dự, nhân phẩm là:","options":["Chủ tịch nước, Chính phủ và uỷ ban nhân dân các cấp, Các tổ chức xã hội, các tổ chức quần chúng tự quản, Các cơ quan bảo vệ pháp luật, công dân.","Quốc hội, hội đồng nhân dân các cấp, công an nhân dân, Các tổ chức xã hội, các tổ chức quần chúng tự quản, Các cơ quan bảo vệ pháp luật, công dân.","Tòa án nhân dân, Chính phủ và uỷ ban nhân dân các cấp, Các tổ chức xã hội, các tổ chức quần chúng tự quản, Các cơ quan bảo vệ pháp luật, công dân.","Quốc hội, Hội đồng nhân dân các cấp, Chính phủ và uỷ ban nhân dân các cấp, các tổ chức chính trị - xã hội, các tổ chức quần chúng tự quản, các cơ quan bảo vệ pháp luật, công dân."],"answer":3},{"id":172,"text":"Một trong những nguyên nhân, điều kiện của tình trạng phạm tội danh dự, nhân phẩm là:","options":["Sự tác động bởi những mặt trái của nền kinh tế thị trường. Tác động trực tiếp, toàn diện của những hiện tượng xã hội tiêu cực do chế độ cũ để lại.","Do nhận thức của một số thế hệ trẻ có lối sống lệch lạc, mà nặng nhất là lỗi phía nhà trường.","Gia đình thiếu giáo dục cho con cái, hầu hết trẻ em đều ham chơi bỏ qua việc học, mối quan hệ bạn bè phức tạp.","Gia đình khó khăn, thiếu công bằng với con cái, trẻ không lễ phép với ông bà cha mẹ."],"answer":0},{"id":173,"text":"Dấu hiệu pháp lý của các tội xâm phạm nhân phẩm, danh dự của con người là:","options":["Khách thể, chủ thể, bị động, chủ động.","Khách thể, chủ thể, chủ động, chủ quan.","Khách thể, chủ thể, khách quan, chủ quan.","Khách thể, chủ thể, chủ động, chủ quan"],"answer":2},{"id":174,"text":"Nhóm tội khác của các tội xâm phạm nhân phẩm, danh dự của con người bao gồm:","options":["Tội lây truyền HIV cho người khác; Tội cố ý truyền HIV cho người khác; hiếp dâm.","Tội lây truyền HIV cho người khác; Tội cố ý truyền HIV cho người khác; Tội chống người thi hành công vụ.","Tội cố ý truyền HIV cho người khác; Tội chống người thi hành công vụ; vu khống.","Tội lây truyền HIV cho người khác; chống người thi hành công vụ; Tội chiếm đoạt người dưới 16 tuổi."],"answer":1},{"id":175,"text":"Khách thể của các tội xâm phạm nhân phẩm, danh dự của con người là:","options":["Đối tượng tác động của các tội phạm này là con người cụ thể.","Người có năng lực trách nhiệm hình sự hoặc pháp nhân thương mại thực hiện.","Thể hiện ở những hành vi nguy hiểm cho xã hội (hành động hoặc không hành động) xâm phạm trực tiếp tới nhân phẩm, danh dự của con người.","Mục đích và động cơ phạm tội là dấu hiệu bắt buộc trong cấu thành tội phạm."],"answer":0},{"id":176,"text":"Chủ thể của các tội xâm phạm danh dự, nhân phẩm của con người là:","options":["Người đủ tuổi và đủ sức khỏe.","Người có năng lực trách nhiệm hình sự hoặc pháp nhân thương mại thực hiện.","Người mất năng lực trách nhiệm hình sự.","Người nóng tính."],"answer":1},{"id":177,"text":"Theo Hiến pháp năm 2013, mọi người có quyền gì được pháp luật bảo hộ?","options":["Quyền sở hữu tài sản.","Quyền được học tập.","Quyền bất khả xâm phạm về thân thể, danh dự, nhân phẩm.","Quyền tự do ngôn luận."],"answer":2},{"id":178,"text":"Hành vi vu khống người khác thuộc nhóm tội nào?","options":["Tội xâm phạm tình dục.","Tội làm nhục người khác.","Tội mua bán người.","Tội cố ý gây thương tích."],"answer":1},{"id":179,"text":"Luật an ninh mạng hiện hành được Quốc hội thông qua vào thời gian nào?","options":["Ngày 16/02/2018.","Ngày 12/06/2018.","Ngày 12/06/2019.","Ngày 16/02/2019."],"answer":1},{"id":180,"text":"Hành vi nào sau đây không vi phạm pháp luật trên không gian mạng?","options":["Đăng thông tin sai sự thật, phát tán dưới võ bọc tin tức.","Gửi nhiều tin nhắn cùng lúc cho nhiều người khác nhau.","Sử dụng lén tài khoản mạng xã hội của người khác.","Đăng tin sai lệch về tình hình dịch bệnh Covid-19."],"answer":1},{"id":181,"text":"Các đối tượng chiếm đoạt tài sản mạng xã hội thông thường nhằm mục đích gì?","options":["Gây ảnh hưởng trật tự an toàn xã hội.","Thể hiện trình độ công nghệ thông tin.","Làm rối loạn đến an ninh quốc gia.","Lừa đảo, chiếm đoạt tài sản, giải quyết mâu thuẩn cá nhân."],"answer":3},{"id":182,"text":"Theo Nghị định 174/2026/NĐ-CP, mức phạt tiền đối với tổ chức lợi dụng mạng xã hội để cung cấp, chia sẻ thông tin giả mạo, sai sự thật, xuyên tạc, vu khống, xúc phạm uy tín của cơ quan, tổ chức, danh dự, nhân phẩm của cá nhân là:","options":["Từ 10 đến 20 triệu đồng.","Từ 20 đến 30 triệu đồng.","Từ 30 đến 50 triệu đồng.","Từ 50 đến 70 triệu đồng."],"answer":1},{"id":183,"text":"Phishing được hiểu phù hợp nhất là:","options":["Hình thức lừa đảo giả mạo trang hoặc tổ chức uy tín để đánh cắp thông tin đăng nhập, tài khoản.","Hình thức cho vay tín dụng đen qua mạng.","Hình thức chiếm quyền giám sát camera bằng cách quét cổng mạng.","Hình thức kinh doanh hàng hóa bị cấm trên mạng."],"answer":0},{"id":184,"text":"Hành vi vi phạm pháp luật trên không gian mạng là:","options":["Chiếm đoạt tài khoản mạng xã hội.","Sử dụng cùng lúc nhiều tài khoản mạng xã hội.","Sử dụng tài khoản chưa xác thực.","Đăng những thông tin cá nhân, đời tư lên mạng xã hội."],"answer":0},{"id":185,"text":"Luật An ninh mạng hiện hành số 116/2025/QH15 được Quốc hội thông qua vào thời gian nào?","options":["Ngày 26/6/2025.","Ngày 10/12/2025.","Ngày 01/01/2026.","Ngày 01/7/2026."],"answer":1},{"id":186,"text":"Tội phạm công nghệ cao là:","options":["Tội phạm quốc tế hoạt động trong phạm vi lãnh thổ Việt Nam, sử dụng công nghệ cao để phạm tội.","Tội phạm đặc biệt nguy hiểm hoạt động trong và ngoài phạm vi lãnh thổ Việt Nam, sử dụng công nghệ cao để phạm tội,","Tội phạm được thực hiện bằng việc cố ý sử dụng tri thức, kỹ năng, công cụ, phương tiện công nghệ thông tin ở trình độ cao.","Tội phạm xuyên quốc gia, sử dụng công nghệ cao để phạm tội."],"answer":2},{"id":187,"text":"Sự bảo vệ thông tin, hệ thống thông tin trên mạng tránh bị truy nhập, sử dụng, tiết lộ, gián đoạn, sửa đổi hoặc phá hoại trái phép nhằm đảm bảo tính nguyên vẹn, tính bảo mật và tính khả dụng của thông tin. Là khái niệm về:","options":["An toàn thông tin mạng.","An ninh mạng.","An toàn thông tin.","An ninh quốc gia."],"answer":0},{"id":188,"text":"Khi nhận được video hoặc cuộc gọi có hình ảnh, giọng nói giống người quen nhưng yêu cầu chuyển tiền khẩn cấp, cách xử lý phù hợp nhất là:","options":["Chuyển một khoản nhỏ để kiểm tra.","Chia sẻ ngay lên nhóm để hỏi ý kiến.","Làm theo yêu cầu nếu hình ảnh và giọng nói giống thật.","Dừng giao dịch, xác minh qua kênh liên lạc độc lập, lưu bằng chứng và báo cáo khi có dấu hiệu lừa đảo."],"answer":3},{"id":189,"text":"Spam là gì?","options":["Nhắn tin cùng lúc cho nhiều người, gây cảm giác bức xúc cho người nhận tin nhắn.","Gửi tin nhắn liên tục cho một người, gây phiền toái cho người nhận tin nhắn.","Những thông điệp vô nghĩa và gây phiền toái cho người nhận, được gửi đến nhiều người dùng với cùng một nội dung.","Gửi tin nhắn tự động trên nhiều kênh khác nhau."],"answer":2},{"id":190,"text":"Web gồm những trang không được đánh dấu, chỉ mục và không thể tìm kiếm được khi dùng các công cụ tìm kiếm thông thường được gọi là:","options":["Dark web.","Deep web.","World Wide Web.","Dark web và Deep web."],"answer":1},{"id":191,"text":"Không gian mạng là gì?","options":["Lãnh thổ chưa thể xác định.","Một bộ phận hợp thành lãnh thổ quốc gia.","Nơi con người thực hiện các hành vi xã hội không bị giới hạn bởi không gian và thời gian.","Một bộ phận tách rời chủ quyền quốc gia."],"answer":2},{"id":192,"text":"Biện pháp phòng, chống vi phạm pháp luật trên không gian mạng: “……….. về bảo vệ chủ quyền quốc gia, các lợi ích và sự nguy hại đến từ không gian mạng”. Chọn cụm từ thích hợp điền vào chỗ trống câu trên”.","options":["Bồi dưỡng cán bộ chủ chốt.","Công khai chiến lược.","Hợp tác quốc tế.","Giáo dục nâng cao nhận thức."],"answer":3},{"id":193,"text":"Trang web nào thường xuyên đăng tải các thông tin xấu, độc hại, chia rẽ đoàn kết giữa Đảng và Nhân dân?","options":["Thông tấn xã Việt Nam.","Đại đoàn kết.","Dân Luận.","Nhịp cầu tri thức."],"answer":2},{"id":194,"text":"Cơ quan nào của Quân đội nhân dân Việt Nam chuyên trách vấn đề an ninh mạng?","options":["Tổng cục Tình báo Quốc phòng.","Bộ Tư lệnh Tác chiến không gian mạng.","Bộ Tổng Tham mưu.","Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao."],"answer":1},{"id":195,"text":"Nguyên tắc của Việt Nam trong vấn đề hợp tác quốc tế về an toàn thông tin mạng là:","options":["Không hợp tác vì có khả năng gây mất an toàn thông tin mạng.","Hợp tác về mọi mặt, mọi hoạt động liên quan đến an toàn thông tin mạng.","Hợp tác trên cơ sở tôn trọng độc lập, chủ quyền và toàn vẹn lãnh thổ quốc gia, không can thiệp vào công việc nội bộ của nhau, bình đẳng và các bên cùng có lợi.","Hợp tác căn cứ mối quan hệ ngoại giao và luật pháp quốc tế."],"answer":2},{"id":196,"text":"Văn bản luật hiện hành điều chỉnh trực tiếp, tổng thể về an ninh mạng tại Việt Nam là:","options":["Luật An ninh mạng số 116/2025/QH15.","Luật An ninh quốc gia năm 2004.","Luật An toàn thông tin mạng năm 2015.","Luật Giao dịch điện tử năm 2023."],"answer":0},{"id":197,"text":"Trách nhiệm của sinh viên trên không gian mạng là:","options":["Chia sẻ ngay thông tin có tiêu đề giật gân để cảnh báo bạn bè.","Không đăng tải, chia sẻ hoặc bình luận thông tin chưa được kiểm chứng; không tham gia hội, nhóm có nội dung vi phạm pháp luật.","Cho người quen mượn tài khoản ngân hàng nếu chỉ dùng trong thời gian ngắn.","Cài ứng dụng từ đường link lạ nếu được người quen gửi."],"answer":1},{"id":198,"text":"Hoạt động nào sau đây thường thấy ở Dark web?","options":["Kêu gọi biểu tình, đòi tự do ngôn luận.","Quảng cáo, buôn bán hàng giả, bất động sản.","Truyền, phát trực tiếp trò chơi bạo lực.","Chợ đen, khủng bố, khiêu dâm, lừa đảo."],"answer":3},{"id":199,"text":"Các hành vi vi phạm pháp luật trên không gian mạng là:","options":["Phát tán tin giả, spam; lừa đảo chiếm đoạt tài sản.","Phát tán tin giả, spam; sử dụng nhiều tài khoản cùng một lúc.","Phát tán tin giả, spam; gửi tin nhắn cho nhiều người cùng một lúc.","Phát tán tin giả, spam; đăng thông tin cá nhân, đời tư."],"answer":0},{"id":200,"text":"Theo Điều 94 Nghị định 15/2020/NĐ-CP (sửa đổi, bổ sung), mức phạt tiền đối với tổ chức có hành vi gửi hoặc phát tán thư điện tử rác, tin nhắn rác, phần mềm độc hại là:","options":["Từ 60 đến 80 triệu đồng.","Từ 40 đến 50 triệu đồng.","Từ 80 đến 100 triệu đồng.","Từ 180 đến 200 triệu đồng."],"answer":0},{"id":201,"text":"Theo Khoản 1, Điều 7, Chương 1. Luật An ninh mạng năm 2025. Thông tin trên không gian mạng có một trong những nội dung tuyên truyền chống Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam là:","options":["Tuyên truyền xuyên tạc, kêu gọi biểu tình.","Tuyên truyền xuyên tạc, chống phá cách mạng.","Tuyên truyền xuyên tạc, lôi kéo, kích động.","Tuyên truyền xuyên tạc, phỉ báng chính quyền nhân dân; chiến tranh tâm lý."],"answer":3},{"id":202,"text":"Theo Khoản 2, Điều 7, Chương 1. Luật An ninh mạng năm 2025. Thông tin trên không gian mạng có một trong những nội dung kích động gây bạo loạn, phá rối an ninh, gây rối trật tự công cộng là:","options":["Kêu gọi, vận động, xúi giục, đe dọa, gây chia rẽ, tiến hành hoạt động vũ trang hoặc dùng bạo lực nhằm chống chính quyền nhân dân.","Tuyên truyền xuyên tạc, phỉ báng chính quyền nhân dân.","Chiến tranh tâm lý, kích động chiến tranh xâm lược, chia rẽ, gây thù hận giữa các dân tộc, tôn giáo và nhân dân các nước.","Xúc phạm dân tộc, quốc kỳ, quốc huy, quốc ca, vĩ nhân, lãnh tụ, danh nhân, anh hùng dân tộc."],"answer":0},{"id":203,"text":"Luật An ninh mạng số 116/2025/QH15 gồm:","options":["07 chương, 43 điều.","08 chương, 45 điều.","08 chương, 43 điều.","09 chương, 45 điều."],"answer":1},{"id":204,"text":"Luật An ninh mạng năm 2025, Trong đó: Chương I. Những quy định chung:","options":["Gồm 5 điều (từ Điều 1 đến Điều 5).","Gồm 6 điều (từ Điều 1 đến Điều 6).","Gồm 7 điều (từ Điều 1 đến Điều 7).","Gồm 8 điều (từ Điều 1 đến Điều 8)."],"answer":2},{"id":205,"text":"Luật An ninh mạng năm 2025, Trong đó: Chương II. Bảo vệ an ninh mạng đối với hệ thống thông tin:","options":["Gồm 5 điều (từ Điều 08 đến Điều 12).","Gồm 6 điều (từ Điều 08 đến Điều 13).","Gồm 7 điều (từ Điều 08 đến Điều 14).","Gồm 8 điều (từ Điều 08 đến Điều 15)."],"answer":0},{"id":206,"text":"Luật An ninh mạng năm 2025, Trong đó: Chương III. Phòng ngừa, xử lý hành vi xâm phạm an ninh mang:","options":["Gồm 10 điều (từ Điều 13 đến Điều 22).","Gồm 11 điều (từ Điều 14 đến Điều 23).","Gồm 12 điều (từ Điều 15 đến Điều 24).","Gồm 13 điều (từ Điều 16 đến Điều 25)."],"answer":0},{"id":207,"text":"Luật An ninh mạng năm 2025, Trong đó: Chương IV. Hoạt động bảo vệ an ninh mang:","options":["Gồm 5 điều (từ Điều 23 đến Điều 27).","Gồm 4 điều (từ Điều 23 đến Điều 26).","Gồm 6 điều (từ Điều 23 đến Điều 28).","Gồm 7 điều (từ Điều 23 đến Điều 29)."],"answer":1},{"id":208,"text":"Một trong những biện pháp phòng, chống vi phạm pháp luật trên không gian mạng là:","options":["Tuyên truyền, phổ biến, giáo dục các quy định của pháp luật về quản lý không gian mạng.","Tăng cường hướng dẫn sử dụng các trang mạng xã hội.","Hạn chế sử dụng các trang mạng xã hội, xây dựng trang mạng xã hội riêng ở Việt Nam.","Tăng nặng các hình phạt khi có hành vi vi phạm pháp luật trên không gian mạng."],"answer":0},{"id":209,"text":"Biện pháp phòng, chống vi phạm pháp luật trên không gian mạng: “ …… nhận diện các âm mưu, thủ đoạn tấn công mạng và các hình thái phát sinh trên không gian mạng”. Chọn cụm từ thích hợp điền vào chỗ trống câu trên”.","options":["Xây dựng ý thức.","Bồi dưỡng kỹ năng.","Quán triệt tư tưởng.","Tuyên truyền, giáo dục."],"answer":1},{"id":210,"text":"Biện pháp phòng, chống vi phạm pháp luật trên không gian mạng: “….… phòng tránh, tự vệ và sử dụng biện pháp kỹ thuật để khắc phục hậu quả trong trường hợp bị tấn công trên không gian mạng”. Chọn cụm từ thích hợp điền vào chỗ trống câu trên”.","options":["Nâng cao kỹ năng.","Nâng cao năng lực.","Nâng cao ý thức.","Quán triệt kỹ năng."],"answer":2},{"id":211,"text":"Biện pháp phòng, chống vi phạm pháp luật trên không gian mạng: “….…, trách nhiệm của các cơ quan chuyên trách an ninh mạng, lãnh đạo, quản lý các địa phương, cơ quan, doanh nghiệp, nhà trường trong giáo dục nâng cao ý thức làm chủ và bảo vệ không gian mạng”. Chọn cụm từ thích hợp điền vào chỗ trống câu trên”.","options":["Xây dựng ý thức.","Phát huy tinh thần.","Tuyên truyền, giáo dục.","Phát huy vai trò."],"answer":3},{"id":212,"text":"“Trong Chỉ thị 01/CT-BTTTT ngày 15 tháng 01 năm 2025 về định hướng phát triển ngành Thông tin và Truyền thông năm 2025, an toàn, an ninh mạng được xác định là gì trong quá trình chuyển đổi số?","options":["Trọng tâm của quá trình chuyển đổi số là trụ cột quan trọng tạo lập niềm tin số.","Một nhiệm vụ riêng của ngành Thông tin và Truyền thông.","Một giải pháp chỉ áp dụng với cơ quan nhà nước.","Một yêu cầu kỹ thuật đối với doanh nghiệp viễn thông."],"answer":0},{"id":213,"text":"Hành động nào sau đây giúp bảo vệ tài khoản cá nhân trên không gian mạng hiệu quả hơn?","options":["Sử dụng cùng một mật khẩu cho tất cả tài khoản.","Cung cấp mã OTP cho người tự xưng là nhân viên ngân hàng.","Sử dụng mật khẩu mạnh và bật xác thực nhiều lớp.","Đăng công khai thông tin đăng nhập để dễ ghi nhớ."],"answer":2},{"id":214,"text":"Theo Luật An ninh mạng, đối tượng nào có trách nhiệm tham gia bảo vệ an ninh mạng?","options":["Chỉ lực lượng Công an nhân dân.","Chỉ doanh nghiệp công nghệ.","Chỉ cơ quan nhà nước.","Cơ quan, tổ chức và cá nhân có liên quan."],"answer":3},{"id":215,"text":"“Thể chế hóa các chủ trương, đường lối, chính sách của Đảng và Nhà nước về an toàn thông tin, đáp ứng yêu cầu phát triển bền vững kinh tế - xã hội, bảo vệ thông tin và hệ thống thông tin, góp phần bảo đảm quốc phòng, an ninh, chủ quyền và lợi ích quốc gia trên không gian mạng” là:","options":["Luật an toàn thông tin mạng.","Luật an ninh mạng.","Luật hình sự.","Luật an ninh quốc gia."],"answer":0},{"id":216,"text":"Theo khoản 3 Điều 102 Nghị định 15/2020/NĐ-CP của Chính phủ. Cá nhân thu thập, xử lý và sử dụng thông tin của người khác trên môi trường mạng mà không được sự đồng ý hoặc sử dụng sai mục đích theo quy định pháp luật có thể bị phạt:","options":["Từ 1.000.000 đến 2.500.000 đồng.","Từ 2.500.000 đến 5.000.000 đồng.","Từ 5.000.000 đến 10.000.000 đồng.","Từ 10.000.000 đến 20.000.000 đồng."],"answer":2},{"id":217,"text":"Theo khoản 3 Điều 102 Nghị định 15/2020/NĐ-CP của Chính phủ. Cá nhân có hành vi truy nhập, sử dụng, tiết lộ, sửa đổi hoặc phá hoại trái phép thông tin, hệ thống thông tin, nếu thuộc trường hợp xử phạt hành chính, có thể bị phạt:","options":["Từ 2.000.000 đến 5.000.000 đồng.","Từ 5.000.000 đến 10.000.000 đồng.","Từ 10.000.000 đến 20.000.000 đồng.","Từ 20.000.000 đến 30.000.000 đồng."],"answer":1},{"id":218,"text":"Theo khoản 2 Điều 94 Nghị định 15/2020/NĐ-CP của Chính phủ. Cá nhân gửi tin nhắn quảng cáo hoặc thư điện tử quảng cáo đến người nhận khi chưa được người nhận đồng ý có thể bị phạt:","options":["Từ 1.000.000 đến 2.000.000 đồng.","Từ 2.500.000 đến 5.000.000 đồng.","Từ 5.000.000 đến 10.000.000 đồng.","Từ 10.000.000 đến 15.000.000 đồng."],"answer":1},{"id":219,"text":"Nội dung nào sau đây không phải là một vấn đề an ninh phi truyền thống?","options":["An ninh nguồn nước.","Tội phạm công nghệ cao.","Khủng bố xuyên quốc gia.","Chiến tranh xâm lược."],"answer":3},{"id":220,"text":"Thách thức an ninh phi truyền thống hàng đầu mà vùng Tây Nam Bộ của Việt Nam đang phải đối diện là:","options":["Biến đổi khí hậu và nước biển dâng.","An ninh mạng.","An ninh năng lượng.","An ninh kinh tế."],"answer":0},{"id":221,"text":"Theo định hướng được nêu trong các văn kiện Đại hội XIV của Đảng, nhận định nào phù hợp nhất về các vấn đề an ninh phi truyền thống?","options":["Đã được kiểm soát cơ bản và không còn ảnh hưởng đáng kể đến phát triển đất nước.","Ngày càng phức tạp, đòi hỏi nâng cao năng lực dự báo, phòng ngừa, ứng phó và hợp tác quốc tế.","Chỉ tác động đến lĩnh vực quốc phòng, an ninh và không liên quan đến phát triển kinh tế - xã hội.","Chỉ xuất hiện trong phạm vi từng địa phương và có thể xử lý bằng biện pháp hành chính."],"answer":1},{"id":222,"text":"Quốc gia nào sau đây không là thành viên của Ủy hội sông MêKông (MRC)?","options":["Việt Nam","Thái Lan","Lào","Ấn Độ"],"answer":3},{"id":223,"text":"Đại dịch Covid-19 là một vấn đề an ninh phi truyền thống ở quy mô nào?","options":["Quy mô khu vực.","Quy mô châu lục.","Quy mô toàn cầu.","Quy mô rộng khắp."],"answer":2},{"id":224,"text":"Hãy chọn cụm từ đúng tương ứng vị trí (1) và (2) để làm rõ khái nhiệm sau: “Nội dung của an ninh truyền thống hay an ninh quốc gia chính là …(1),…(2), an ninh xã hội.”","options":["An ninh quốc gia (1); sức mạnh vũ trang (2)","Tiềm lực vũ trang (1); an ninh quốc phòng (2)","An ninh chính trị (1); an ninh quân sự (2)","An ninh quốc phòng (1); thế trận quốc phòng (2)"],"answer":2},{"id":225,"text":"Một trong những giải pháp phòng ngừa, ứng phó với các mối đe dọa từ an ninh phi truyền thống ở Việt Nam hiện nay là:","options":["Phối hợp chặt chẽ chống lực lượng gián điệp từ bên ngoài vào và lực lượng phản động bên trong.","Chủ động, tích cực phòng ngừa, ứng phó với các mối đe dọa an ninh phi truyền thống.","Tổ chức kiểm soát chặt chẽ biên giới quốc gia.","Tổ chức lực lượng quần chúng rộng khắp xây dựng nền quốc phòng toàn dân, an ninh nhân dân."],"answer":1},{"id":226,"text":"Một trong những thách thức và đe dọa từ vấn đề an ninh phi truyền thống là:","options":["Cản trở quá trình phát triển nền văn hóa hóa tiên tiến đậm đà bản sắc dân tộc.","Làm suy giảm tiềm lực khoa học công nghệ của đất nước.","Làm suy giảm sức mạnh quốc phòng của đất nước.","Làm suy giảm khả năng sẵn sàng chiến đấu của lực lượng vũ trang."],"answer":2},{"id":227,"text":"Điền cụm từ phù hợp vào chỗ trống: “Nâng cao nhận thức về các mối đe dọa an ninh phi truyền thống đối với an ninh con người, an ninh cộng đồng, …… để phòng ngừa, ứng phó đối với các mối đe dọa an ninh phi truyền thống.”","options":["“an ninh quốc gia và an ninh nhân loại”.","“hai nhiệm vụ chiến lược xây dựng và bảo vệ Tổ quốc”.","“sức mạnh của lực lượng vũ trang”.","“sự nghiệp công nghiệp hóa, hiện đại hóa đất nước”."],"answer":0},{"id":228,"text":"Hoàn thiện câu sau: “…… trực thuộc Bộ Công an Việt Nam là cơ quan đầu ngành về công tác bảo đảm an ninh và an toàn mạng và các biện pháp phòng ngừa, phát hiện, điều tra xử lý tội phạm sử dụng công nghệ cao.”","options":["Tổng cục Cảnh sát.","Tổng cục An ninh.","Cục An ninh mạng và phòng, chống tội phạm sử dụng công nghệ cao.","Cục An ninh thông tin và phòng, chống tội phạm sử dụng công nghệ cao."],"answer":2},{"id":229,"text":"Giải pháp phòng ngừa, ứng phó đối với các mối đe dọa an ninh phi truyền thống là: “……và tăng cường hợp tác quốc tế về phòng ngừa, kiểm soát và ứng phó với các mối đe dọa an ninh phi truyền thống”. Hãy chọn cụm từ còn thiếu?","options":["Mở rộng.","Thống nhất.","Phát triển.","Đẩy mạnh."],"answer":0},{"id":230,"text":"Một trong những giải pháp phòng ngừa, ứng phó đối với các mối đe dọa an ninh phi truyền thống là: “Huy động nguồn lực ……… bằng nhiều kênh khác nhau để đầu tư cho hoạt động phòng ngừa, kiểm soát, ứng phó các mối đe dọa an ninh phi truyền thống”. Hãy chọn cụm từ còn thiếu?","options":["“ngân sách”","“tài chính”","“tại chỗ”","“bên trong”"],"answer":1},{"id":231,"text":"Đơn vị có chức năng tham mưu, giúp Bộ trưởng Bộ Tài Nguyên và Môi trường quản lý nhà nước về biến đổi khí hậu và bảo vệ tầng ozon theo quy định của pháp luật là:","options":["Cục Biến đổi khí hậu.","Cục Khí tượng Thủy văn và Biến đổi Khí hậu.","Tổng cục Biển và Hải đảo.","Cục An ninh thông tin và phòng, chống tội phạm sử dụng công nghệ cao."],"answer":0},{"id":232,"text":"Điền từ còn thiếu vào câu sau: “Phát huy sức mạnh tổng hợp của ……… và toàn xã hội trong quản trị và kiểm soát các mối đe dọa an ninh phi truyền thống”.","options":["“các bộ, ban, ngành”.","“các bộ, ban, ngành, đoàn thể”.","“toàn dân tộc”.","“hệ thống chính trị”."],"answer":3},{"id":233,"text":"Nội dung nào không phải là một vấn đề an ninh phi truyền thống?","options":["Tội phạm công nghệ cao.","Đe dọa sử dụng vũ lực trong quan hệ quốc tế.","An ninh năng lượng.","Ô nhiễm môi trường và biến đổi khí hậu."],"answer":1},{"id":234,"text":"Một trong những thách thức và đe dọa từ vấn đề an ninh phi truyền thống là:","options":["Nguy cơ từ khủng hoảng kinh tế - xã hội.","Làm suy giảm tiềm lực chính trị tinh thần của đất nước.","Nguy cơ suy thoái chính trị, đạo đức, lối sống.","Hình thành nguy cơ xung đột và chiến tranh."],"answer":3},{"id":235,"text":"Nội dung nào sau đây không phải là một vấn đề an ninh phi truyền thống?","options":["Chiến tranh thế giới lần thứ 2.","Tội phạm xuyên quốc gia.","An ninh năng lượng.","An ninh lương thực."],"answer":0},{"id":236,"text":"Nội dung nào sau đây là một vấn đề an ninh phi truyền thống?","options":["Cuộc kháng chiến chống thực dân Pháp.","Tội phạm công nghệ cao.","Cuộc kháng chiến chống đế quốc Mỹ.","Chiến tranh biên giới Tây Bắc 1979."],"answer":1},{"id":237,"text":"An ninh truyền thống được hiểu như thế nào?","options":["Là an ninh do những yếu tố phi chính trị, phi quân sự gây ra.","Là an ninh có ảnh hưởng đến mọi mặt của một quốc gia dân tộc.","Là bảo vệ an ninh quốc gia đất nước trước các mối đe dọa từ bên ngoài bằng tấn công quân sự.","Là an ninh do các thế lực thù địch trong và ngoài nước tạo ra."],"answer":2},{"id":238,"text":"An ninh phi truyền thống được hiểu như thế nào?","options":["Là an ninh có ảnh hưởng đến mọi mặt của một quốc gia dân tộc.","Là an ninh gây nên sự khủng hoảng toàn diện của đời sống xã hội.","Là an ninh do các thế lực thù địch trong và ngoài nước tạo ra.","Là an ninh do những yếu tố phi chính trị, phi quân sự gây ra."],"answer":3},{"id":239,"text":"Thuật ngữ “an ninh phi truyền thống” bắt đầu xuất hiện vào thời kỳ nào?","options":["Những năm 50 của thế kỷ XX.","Những năm 80 của thế kỷ XX.","Sau năm 1975.","Sau Chiến tranh thế giới thứ hai."],"answer":1},{"id":240,"text":"Giải quyết các nội dung của an ninh phi truyền thống là:","options":["Các nước công nghiệp phát triển.","Là nhiệm vụ mang tính toàn cầu.","Của lực lượng gìn giữ hòa bình thế giới.","Các nước lạc hậu kinh tế kém phát triển."],"answer":1},{"id":241,"text":"Văn kiện Đại hội XIII của Đảng khẳng định thực hiện các cam kết quốc tế, góp phần cùng cộng đồng quốc tế?","options":["Tăng cường đối phó với biến đổi khí hậu, bảo vệ hệ sinh thái toàn cầu.","Thích nghi với biến đổi khí hậu, bảo vệ hệ sinh thái toàn cầu.","Chống lại biến đổi khí hậu, bảo vệ hệ sinh thái toàn cầu.","Thích ứng với biến đổi khí hậu, bảo vệ hệ sinh thái toàn cầu."],"answer":3},{"id":242,"text":"Nghị quyết Đại hội lần thứ XIII của Đảng nhấn mạnh: “Quản lý chặt chẽ, sử dụng hợp lý, hiệu quả đất đai, tài nguyên; bảo vệ, cải thiện môi trường; chủ động, tích cực triển khai các …… với biến đổi khí hậu, thiên tai khắc nghiệt”. Hãy chọn cụm từ còn thiếu?","options":["“giải pháp đối phó”.","“giải pháp khắc phục, giảm nhẹ”.","“giải pháp thích ứng”.","“giải pháp ứng phó”."],"answer":2},{"id":243,"text":"Một trong những nội dung của an ninh phi truyền thống là:","options":["Phân hóa giàu nghèo ngày càng gia tăng.","An ninh y tế, an ninh môi trường, an ninh dữ liệu.","Xuất hiện các loại tệ nạn và tội phạm xã hội.","Gây ra những cuộc khủng hoảng kinh tế - xã hội."],"answer":1},{"id":244,"text":"Quá trình toàn cầu hóa quốc tế ảnh hưởng đến an ninh phi truyền thống như thế nào?","options":["An ninh phi truyền thống ngày càng thu hẹp hơn.","An ninh phi truyền thống ngày càng kiểm soát tốt hơn.","An ninh phi truyền thống ngày càng phức tạp hơn.","An ninh phi truyền thống ngày càng lan rộng và đậm nét hơn."],"answer":3},{"id":245,"text":"Sự phát triển của công nghệ thông tin đóng vai trò gì trong an ninh phi truyền thống?","options":["Chỉ làm tăng cường an ninh kinh tế.","Làm tăng nguy cơ đe dọa an ninh mạng.","Làm giảm xung đột chính trị.","Chỉ ảnh hưởng đến an ninh văn hóa."],"answer":1},{"id":246,"text":"Quan niệm an ninh phi truyền thống bắt đầu được hình thành từ thời kỳ nào?","options":["Thời kỳ tiền chiến tranh.","Cuộc cách mạng công nghiệp.","Sau chiến tranh lạnh.","Đầu thế kỷ 20."],"answer":2},{"id":247,"text":"Yếu tố nào đóng vai trò chủ yếu trong mở rộng an ninh phi truyền thống?","options":["Sự phát triển của văn hóa.","Sự gia tăng mâu thuẫn địa chính trị.","Quá trình toàn cầu hóa.","Sự phát triển của nghệ thuật."],"answer":2},{"id":248,"text":"Mối quan hệ giữa an ninh phi truyền thống và an ninh truyền thống là gì?","options":["Hoàn toàn độc lập.","Tương đồng và cùng tạo thành an ninh quốc gia.","An ninh truyền thống phụ thuộc vào an ninh phi truyền thống.","An ninh truyền thống là mở rộng của an ninh phi truyền thống."],"answer":1},{"id":249,"text":"Một trong những đặc điểm nổi bật của an ninh phi truyền thống là gì?","options":["Ít thay đổi theo thời gian.","Ảnh hưởng hạn chế trong nội bộ quốc gia.","Tác động đa chiều và liên quốc gia.","Chủ yếu dựa vào sức mạnh quân sự."],"answer":2},{"id":250,"text":"Điều gì là cần thiết để đối phó với các nguy cơ đe dọa an ninh phi truyền thống?","options":["Gia tăng chi tiêu quân sự.","Phát triển kinh tế độc lập.","Hợp tác quốc tế, chủ động phòng ngừa.","Cắt giảm các quan hệ ngoại giao."],"answer":2}]
+</script>
+<script>
+"use strict";
+
+const questions = JSON.parse(document.getElementById("question-bank").textContent);
+const bank = new Map(questions.map(question => [question.id, question]));
+const letters = ["A", "B", "C", "D"];
+const storeKey = "hp2-study-v1";
+const historyLimit = 40;
+const app = document.getElementById("app");
+const dialog = document.getElementById("confirm-dialog");
+const dateFormat = new Intl.DateTimeFormat("vi-VN", { dateStyle: "short", timeStyle: "short" });
+
+let storageWorks = true;
+let state = loadState();
+let currentView;
+let displayedResult;
+
+function newState() {
+  return {
+    settings: { count: 20, mode: "practice", random: true },
+    active: null,
+    history: [],
+    completed: 0,
+    mistakes: {}
+  };
+}
+
+function isValidCount(count, limit = questions.length) {
+  return Number.isInteger(count) && count >= 1 && count <= limit;
+}
+
+function validAttempt(attempt) {
+  return attempt && Array.isArray(attempt.ids) && isValidCount(attempt.ids.length) &&
+    new Set(attempt.ids).size === attempt.ids.length && attempt.ids.every(id => bank.has(id)) &&
+    Array.isArray(attempt.answers) && attempt.answers.length === attempt.ids.length &&
+    attempt.answers.every(answer => Number.isInteger(answer) && answer >= -1 && answer < letters.length) &&
+    ["practice", "exam"].includes(attempt.mode) &&
+    ["regular", "mistakes", "skipped"].includes(attempt.kind);
+}
+
+function loadState() {
+  const fallback = newState();
+  try {
+    const stored = localStorage.getItem(storeKey);
+    if (!stored) return fallback;
+    const saved = JSON.parse(stored);
+    const settings = saved?.settings;
+    if (settings && isValidCount(settings.count) && ["practice", "exam"].includes(settings.mode)) {
+      fallback.settings = { count: settings.count, mode: settings.mode, random: settings.random !== false };
+    }
+    const active = saved?.active;
+    if (validAttempt(active) && Number.isInteger(active.index) && active.index >= 0 &&
+        active.index < active.ids.length && Array.isArray(active.checked) &&
+        active.checked.length === active.ids.length &&
+        active.checked.every((checked, index) => typeof checked === "boolean" && (!checked || active.answers[index] >= 0))) {
+      fallback.active = active;
+    }
+    if (Array.isArray(saved?.history)) {
+      fallback.history = saved.history.filter(attempt => validAttempt(attempt) &&
+        typeof attempt.key === "string" && Number.isFinite(attempt.finishedAt)).slice(0, historyLimit);
+    }
+    fallback.completed = Number.isSafeInteger(saved?.completed) && saved.completed >= fallback.history.length ?
+      saved.completed : fallback.history.length;
+    for (const [key, entry] of Object.entries(saved?.mistakes ?? {})) {
+      if (bank.has(Number(key)) && Number.isSafeInteger(entry?.times) && entry.times > 0 &&
+          Number.isFinite(entry.lastAt)) {
+        fallback.mistakes[key] = entry;
+      }
+    }
+  } catch (error) {
+    // Privacy settings on some browsers can block storage when opening a local file.
+    storageWorks = !(error instanceof DOMException);
+  }
+  return fallback;
+}
+
+function save() {
+  try {
+    localStorage.setItem(storeKey, JSON.stringify(state));
+    storageWorks = true;
+  } catch {
+    storageWorks = false;
+  }
+  updateChrome();
+}
+
+function updateChrome() {
+  const count = Object.keys(state.mistakes).length;
+  const badge = document.getElementById("nav-count");
+  badge.textContent = count;
+  badge.hidden = count === 0;
+  for (const button of document.querySelectorAll(".tabs [data-view]")) {
+    const selectedView = ["quiz", "results"].includes(currentView) ? "home" : currentView;
+    if (button.dataset.view === selectedView) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  }
+  document.getElementById("storage-status").textContent = storageWorks ?
+    "Tiến độ được lưu trên trình duyệt này" : "Trình duyệt chỉ giữ tiến độ trong phiên đang mở";
+}
+
+function escaped(text) {
+  const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return String(text).replace(/[&<>"']/g, character => entities[character]);
+}
+
+function titleBlock(title, description) {
+  return `<div class="page-heading"><h1 class="page-title" tabindex="-1">${title}</h1><p>${description}</p></div>`;
+}
+
+function focusHeading() {
+  const heading = app.querySelector("h1");
+  if (heading) {
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }
+  window.scrollTo(0, 0);
+}
+
+function show(view, focus = true) {
+  currentView = view === "quiz" && !state.active ? "home" : view;
+  const routes = { home: renderHome, quiz: renderQuiz, results: renderResults, mistakes: renderMistakes, history: renderHistory };
+  routes[currentView]();
+  updateChrome();
+  if (focus) focusHeading();
+}
+
+function ask(title, copy, confirmLabel) {
+  document.getElementById("confirm-title").textContent = title;
+  document.getElementById("confirm-copy").textContent = copy;
+  document.getElementById("confirm-ok").textContent = confirmLabel;
+  return new Promise(resolve => {
+    dialog.returnValue = "";
+    dialog.addEventListener("close", () => resolve(dialog.returnValue === "ok"), { once: true });
+    dialog.showModal();
+    document.getElementById("confirm-cancel").focus();
+  });
+}
+
+function pickedIds(ids, count, random) {
+  const result = ids.slice();
+  if (random) {
+    for (let index = result.length - 1; index > 0; index--) {
+      const other = Math.floor(Math.random() * (index + 1));
+      [result[index], result[other]] = [result[other], result[index]];
+    }
+  }
+  return result.slice(0, count);
+}
+
+function attemptName(attempt) {
+  if (attempt.kind === "mistakes") return "Ôn câu sai";
+  if (attempt.kind === "skipped") return "Làm lại câu bỏ qua";
+  return attempt.mode === "exam" ? "Làm đề" : "Ôn tập";
+}
+
+function countAnswered(attempt) {
+  return attempt.answers.filter(answer => answer >= 0).length;
+}
+
+async function startRound(ids, mode, kind = "regular") {
+  if (state.active) {
+    const ready = await ask("Bắt đầu lượt mới?",
+      "Lượt đang làm sẽ bị thay thế. Bạn có thể hủy để làm tiếp lượt đó.", "Bắt đầu lượt mới");
+    if (!ready) return;
+  }
+  state.active = {
+    ids, mode, kind, index: 0,
+    answers: Array(ids.length).fill(-1),
+    checked: Array(ids.length).fill(false)
+  };
+  save();
+  show("quiz");
+}
+
+function renderHome() {
+  const template = document.getElementById("home-template");
+  app.replaceChildren(template.content.cloneNode(true));
+  app.querySelector("[data-total]").textContent = questions.length;
+  app.querySelector("#attempt-count").textContent = state.completed;
+  app.querySelector("#mistake-count").textContent = Object.keys(state.mistakes).length;
+  if (state.active) {
+    app.querySelector("#resume").hidden = false;
+    app.querySelector("#resume-description").textContent =
+      `${attemptName(state.active)} · Đã trả lời ${countAnswered(state.active)}/${state.active.ids.length} câu`;
+  }
+
+  const form = app.querySelector("#setup-form");
+  const presets = app.querySelector("#presets");
+  const countInput = app.querySelector("#custom-count");
+  const randomInput = app.querySelector("#random-order");
+  const modeInputs = [...form.querySelectorAll('[name="mode"]')];
+  const counts = [10, 20, 50, 100, 200, questions.length];
+  const startLabel = app.querySelector("#start-label");
+
+  countInput.max = questions.length;
+  countInput.value = state.settings.count;
+  app.querySelector("#count-range").textContent = `Từ 1 đến ${questions.length} câu`;
+  randomInput.checked = state.settings.random;
+  modeInputs.find(input => input.value === state.settings.mode).checked = true;
+
+  presets.innerHTML = counts.map(count =>
+    `<button type="button" class="preset" data-count="${count}" aria-pressed="false">${count === questions.length ? "Tất cả" : count}</button>`
+  ).join("");
+
+  function syncSettings() {
+    for (const preset of presets.children) {
+      preset.setAttribute("aria-pressed", String(Number(preset.dataset.count) === countInput.valueAsNumber));
+    }
+    startLabel.textContent = form.elements.mode.value === "exam" ? "Bắt đầu làm đề" : "Bắt đầu ôn tập";
+  }
+
+  function keepSettings() {
+    if (isValidCount(countInput.valueAsNumber)) state.settings.count = countInput.valueAsNumber;
+    state.settings.mode = form.elements.mode.value;
+    state.settings.random = randomInput.checked;
+    syncSettings();
+    save();
+  }
+
+  presets.addEventListener("click", event => {
+    const button = event.target.closest("[data-count]");
+    if (!button) return;
+    countInput.value = button.dataset.count;
+    keepSettings();
+  });
+  countInput.addEventListener("input", syncSettings);
+  form.addEventListener("change", keepSettings);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!isValidCount(countInput.valueAsNumber)) return;
+    keepSettings();
+    const ids = pickedIds([...bank.keys()], state.settings.count, state.settings.random);
+    void startRound(ids, state.settings.mode);
+  });
+  syncSettings();
+}
+
+function optionMarkup(question, index, selected, revealed, interactive) {
+  const isSelected = selected === index;
+  const correct = revealed && index === question.answer;
+  const incorrect = revealed && isSelected && !correct;
+  const style = correct ? " correct" : incorrect ? " incorrect" : isSelected ? " selected" : "";
+  const tag = interactive ? "label" : "div";
+  const status = correct ? (isSelected ? "Bạn chọn đúng · Đáp án đúng" : "Đáp án đúng") :
+    incorrect ? "Bạn chọn · Sai" : "";
+  const control = interactive ?
+    `<input type="radio" name="answer" value="${index}" ${isSelected ? "checked" : ""} ${revealed ? "disabled" : ""}>` : "";
+  return `<${tag} class="answer${style}">
+    ${control}
+    <span class="answer-letter" ${interactive ? 'aria-hidden="true"' : ""}>${letters[index]}</span>
+    <span>${interactive ? `<span class="sr-only">${letters[index]}. </span>` : ""}
+    ${escaped(question.options[index])}${status ? `<br><small class="answer-mark">${status}</small>` : ""}</span>
+  </${tag}>`;
+}
+
+function questionStatus(attempt, index) {
+  const answer = attempt.answers[index];
+  if (answer < 0) return "blank";
+  return answer === bank.get(attempt.ids[index]).answer ? "good" : "bad";
+}
+
+function renderQuiz() {
+  const attempt = state.active;
+  const total = attempt.ids.length;
+  app.innerHTML = `<div class="quiz-layout">
+    <section class="card" id="question-card" aria-labelledby="question-title"></section>
+    <aside class="card quiz-side" aria-label="Điều hướng lượt làm bài">
+      <div class="progress-head"><label for="progress">Đã trả lời</label><strong id="quiz-count"></strong></div>
+      <progress id="progress" max="${total}" value="0"></progress>
+      <details class="jump" open>
+        <summary>Danh sách câu</summary>
+        <div class="jump-grid" aria-label="Đi thẳng đến câu hỏi">${attempt.ids.map((_, index) =>
+          `<button type="button" class="jump-button" data-jump="${index}">${index + 1}</button>`).join("")}</div>
+      </details>
+      <button type="button" class="button primary full" data-submit-round>Nộp bài</button>
+    </aside>
+  </div>`;
+
+  const card = app.querySelector("#question-card");
+  const jumpButtons = [...app.querySelectorAll("[data-jump]")];
+  const countLabel = app.querySelector("#quiz-count");
+  const progress = app.querySelector("#progress");
+
+  function paintStatus() {
+    const count = countAnswered(attempt);
+    countLabel.textContent = `${count}/${total} câu`;
+    progress.value = count;
+    for (const [index, button] of jumpButtons.entries()) {
+      const answered = attempt.answers[index] >= 0;
+      const checked = attempt.mode === "practice" && attempt.checked[index];
+      const status = checked ? questionStatus(attempt, index) : answered ? "answered" : "";
+      const label = { good: "đúng", bad: "sai", answered: "đã chọn", "": "chưa trả lời" }[status];
+      button.className = `jump-button ${status}`;
+      button.setAttribute("aria-label", `Câu ${index + 1}, ${label}`);
+      if (index === attempt.index) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+    }
+  }
+
+  function paintQuestion() {
+    const index = attempt.index;
+    const question = bank.get(attempt.ids[index]);
+    const selected = attempt.answers[index];
+    const practice = attempt.mode === "practice";
+    const revealed = practice && attempt.checked[index];
+    const isLast = index === total - 1;
+    const correct = selected === question.answer;
+    card.innerHTML = `<div class="quiz-top">
+      <h1 class="quiz-title" tabindex="-1">Câu ${index + 1}/${total}</h1>
+      <span class="tag">${attemptName(attempt)}</span>
+    </div>
+    <p class="quiz-caption">Câu ${question.id} trong tài liệu HP2</p>
+    <h2 class="question-text" id="question-title">${escaped(question.text)}</h2>
+    <fieldset class="answers" aria-labelledby="question-title">
+      ${question.options.map((_, answerIndex) => optionMarkup(question, answerIndex, selected, revealed, true)).join("")}
+    </fieldset>
+    ${revealed ? `<p class="feedback${correct ? "" : " wrong"}" id="answer-feedback" tabindex="-1">
+      ${correct ? "Chính xác." : `Bạn chọn ${letters[selected]}. Đáp án đúng là ${letters[question.answer]}.`}
+    </p>` : ""}
+    <div class="quiz-actions">
+      <button type="button" class="button secondary" data-move="-1" ${index === 0 ? "disabled" : ""}><span aria-hidden="true">←</span> Câu trước</button>
+      <div class="action-end">
+        ${practice && !revealed ? `<button type="button" class="button primary" data-check ${selected < 0 ? "disabled" : ""}>Kiểm tra đáp án</button>` : ""}
+        ${isLast ? `<button type="button" class="button ${practice && !revealed ? "secondary" : "primary"}" data-submit-round>Nộp bài</button>` :
+          `<button type="button" class="button ${practice && !revealed ? "secondary" : "primary"}" data-move="1">Câu sau <span aria-hidden="true">→</span></button>`}
+      </div>
+    </div>`;
+  }
+
+  function jumpTo(index) {
+    if (index < 0 || index >= total || index === attempt.index) return;
+    attempt.index = index;
+    save();
+    paintQuestion();
+    paintStatus();
+    focusHeading();
+  }
+
+  card.addEventListener("change", event => {
+    const input = event.target.closest('input[name="answer"]');
+    if (!input || attempt.checked[attempt.index]) return;
+    attempt.answers[attempt.index] = Number(input.value);
+    for (const answer of card.querySelectorAll("label.answer")) {
+      answer.classList.toggle("selected", answer.contains(input));
+    }
+    const check = card.querySelector("[data-check]");
+    if (check) check.disabled = false;
+    save();
+    paintStatus();
+  });
+
+  app.querySelector(".quiz-layout").addEventListener("click", event => {
+    const button = event.target.closest("button");
+    if (!button || button.disabled) return;
+    if (button.hasAttribute("data-submit-round")) {
+      void submitRound();
+    } else if (button.hasAttribute("data-jump")) {
+      jumpTo(Number(button.dataset.jump));
+    } else if (button.hasAttribute("data-move")) {
+      jumpTo(attempt.index + Number(button.dataset.move));
+    } else if (button.hasAttribute("data-check") && attempt.answers[attempt.index] >= 0) {
+      attempt.checked[attempt.index] = true;
+      recordAnswer(attempt.ids[attempt.index], attempt.answers[attempt.index], Date.now());
+      save();
+      paintQuestion();
+      paintStatus();
+      card.querySelector("#answer-feedback").focus({ preventScroll: true });
+    }
+  });
+  paintQuestion();
+  paintStatus();
+  jumpButtons[attempt.index].scrollIntoView({ block: "nearest", container: "nearest" });
+}
+
+function recordAnswer(questionId, answer, at) {
+  if (answer < 0) return;
+  if (answer === bank.get(questionId).answer) {
+    delete state.mistakes[questionId];
+    return;
+  }
+  const previous = state.mistakes[questionId];
+  state.mistakes[questionId] = { times: (previous?.times ?? 0) + 1, lastAt: at };
+}
+
+function score(attempt) {
+  const totals = { good: 0, bad: 0, blank: 0 };
+  for (const index of attempt.ids.keys()) totals[questionStatus(attempt, index)]++;
+  return totals;
+}
+
+async function submitRound() {
+  const active = state.active;
+  if (!active) return;
+  const blanks = active.ids.length - countAnswered(active);
+  if (blanks > 0) {
+    const ready = await ask("Nộp bài?", `Còn ${blanks} câu chưa trả lời. Bạn vẫn có thể nộp bài hoặc quay lại làm tiếp.`, "Nộp bài");
+    if (!ready || state.active !== active) return;
+  }
+
+  const finishedAt = Date.now();
+  for (const [index, id] of active.ids.entries()) {
+    const alreadyRecorded = active.mode === "practice" && active.checked[index];
+    if (!alreadyRecorded) recordAnswer(id, active.answers[index], finishedAt);
+  }
+  const result = {
+    key: `${finishedAt}-${state.completed + 1}`,
+    finishedAt,
+    mode: active.mode,
+    kind: active.kind,
+    ids: active.ids,
+    answers: active.answers
+  };
+  state.completed++;
+  state.history = [result, ...state.history].slice(0, historyLimit);
+  state.active = null;
+  displayedResult = result;
+  save();
+  show("results");
+}
+
+function reviewMarkup(question, heading, badge, detail, selected = -1) {
+  return `<details class="review-item">
+    <summary>
+      <span class="review-title"><small>${heading}</small>${escaped(question.text)}</span>
+      ${badge}<span class="chevron" aria-hidden="true"></span>
+    </summary>
+    <div class="review-body">
+      ${question.options.map((_, index) => optionMarkup(question, index, selected, true, false)).join("")}
+      <p class="review-summary">${detail}</p>
+    </div>
+  </details>`;
+}
+
+function renderResults() {
+  if (!displayedResult) {
+    show("history", false);
+    return;
+  }
+  const attempt = displayedResult;
+  const stats = score(attempt);
+  const total = attempt.ids.length;
+  const percentage = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 }).format(stats.good * 100 / total);
+  const filters = [["all", "Tất cả", total], ["bad", "Sai", stats.bad],
+    ["blank", "Bỏ qua", stats.blank], ["good", "Đúng", stats.good]];
+  const statusName = { good: "Đúng", bad: "Sai", blank: "Bỏ qua" };
+
+  app.innerHTML = `<div class="results">
+    ${titleBlock("Kết quả lượt làm bài", `${attemptName(attempt)} · ${total} câu · ${dateFormat.format(attempt.finishedAt)}`)}
+    <section class="card score-card" aria-label="Điểm và số câu">
+      <div class="score-main"><strong>${percentage}%</strong><span>Tỷ lệ đúng</span></div>
+      <div>
+        <div class="score-stats">
+          <div class="score-stat good"><strong>${stats.good}</strong><span>Câu đúng</span></div>
+          <div class="score-stat bad"><strong>${stats.bad}</strong><span>Câu sai</span></div>
+          <div class="score-stat"><strong>${stats.blank}</strong><span>Bỏ qua</span></div>
+        </div>
+        <p class="score-note">Điểm tính trên ${total} câu của lượt này, gồm cả các câu bỏ qua.</p>
+        <div class="result-actions">
+          ${stats.bad ? '<button type="button" class="button primary" data-retry="bad">Ôn lại câu sai</button>' : ""}
+          ${stats.blank ? '<button type="button" class="button secondary" data-retry="blank">Làm lại câu bỏ qua</button>' : ""}
+          <button type="button" class="button secondary" data-view="home">Tạo lượt mới</button>
+        </div>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="review-title">
+      <h2 id="review-title">Xem lại đáp án</h2>
+      <div class="filters" role="group" aria-label="Lọc câu hỏi">
+        ${filters.map(([key, label, count]) => `<button type="button" class="filter" data-filter="${key}" aria-pressed="false">${label} (${count})</button>`).join("")}
+      </div>
+      <div class="review-list" id="result-list"></div>
+    </section>
+  </div>`;
+  const list = app.querySelector("#result-list");
+  const filterButtons = [...app.querySelectorAll("[data-filter]")];
+  const entries = attempt.ids.map((id, index) => ({ id, index, status: questionStatus(attempt, index) }));
+
+  function filterResults(filter) {
+    const visible = filter === "all" ? entries : entries.filter(entry => entry.status === filter);
+    for (const button of filterButtons) button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
+    list.innerHTML = visible.map(({ id, index, status }) => {
+      const question = bank.get(id);
+      const chosen = attempt.answers[index];
+      const detail = chosen < 0 ? "Bạn bỏ qua câu này." : `Bạn chọn ${letters[chosen]}.`;
+      return reviewMarkup(question, `Câu ${index + 1} · HP2 số ${id}`,
+        `<span class="tag ${status}">${statusName[status]}</span>`,
+        `${detail} Đáp án theo tài liệu là ${letters[question.answer]}.`, chosen);
+    }).join("") || '<p class="muted">Không có câu nào trong mục này.</p>';
+  }
+
+  for (const button of filterButtons) {
+    button.addEventListener("click", () => filterResults(button.dataset.filter));
+  }
+  for (const button of app.querySelectorAll("[data-retry]")) {
+    button.addEventListener("click", () => {
+      const wrong = button.dataset.retry === "bad";
+      const ids = entries.filter(entry => entry.status === button.dataset.retry).map(entry => entry.id);
+      void startRound(ids, "practice", wrong ? "mistakes" : "skipped");
+    });
+  }
+
+  filterResults(stats.bad ? "bad" : stats.blank ? "blank" : "all");
+}
+
+function renderMistakes() {
+  const entries = Object.entries(state.mistakes)
+    .map(([id, entry]) => ({ id: Number(id), ...entry }))
+    .sort((first, second) => second.times - first.times || second.lastAt - first.lastAt || first.id - second.id);
+  const total = entries.length;
+
+  app.innerHTML = `<div class="inner-page">
+    ${titleBlock("Câu sai", "Các câu từng trả lời sai sẽ được gỡ khỏi danh sách khi bạn làm đúng ở lượt sau.")}
+    ${total === 0 ? `<section class="card empty">
+      <h2>Chưa có câu sai cần ôn</h2>
+      <p>Câu trả lời sai sẽ xuất hiện ở đây sau khi kiểm tra đáp án hoặc nộp bài.</p>
+      <button type="button" class="button primary" data-view="home">Tạo lượt ôn tập</button>
+    </section>` : `<section class="card">
+      <form id="mistake-form" class="bank-controls">
+        <div>
+          <h2>${total} câu cần ôn</h2>
+          <p class="muted">Câu sai nhiều lần được ưu tiên trước.</p>
+        </div>
+        <div class="count-row">
+          <label for="mistake-limit">Số câu muốn ôn</label>
+          <div class="count-field"><input id="mistake-limit" type="number" min="1" max="${total}" step="1" required inputmode="numeric" value="${total}"><span>câu</span></div>
+          <button class="button primary" type="submit">Bắt đầu ôn lại</button>
+        </div>
+      </form>
+    </section>
+    <section class="card" aria-labelledby="mistake-list-title">
+      <div class="section-heading">
+        <h2 id="mistake-list-title">Danh sách câu sai</h2>
+        <p>Mở từng câu để xem các lựa chọn và đáp án.</p>
+      </div>
+      <div class="review-list" style="margin-top:12px">
+        ${entries.map(({ id, times }) => {
+          const question = bank.get(id);
+          return reviewMarkup(question, `HP2 số ${id}`,
+            `<span class="tag bad">Sai ${times} lần</span>`,
+            `Đáp án theo tài liệu là ${letters[question.answer]}.`);
+        }).join("")}
+      </div>
+    </section>`}
+  </div>`;
+  const form = app.querySelector("#mistake-form");
+  if (form) form.addEventListener("submit", event => {
+    event.preventDefault();
+    const count = app.querySelector("#mistake-limit").valueAsNumber;
+    if (!isValidCount(count, total)) return;
+    void startRound(entries.slice(0, count).map(entry => entry.id), "practice", "mistakes");
+  });
+}
+
+function renderHistory() {
+  const history = state.history;
+  const summary = state.completed > history.length ?
+    `Đã hoàn thành ${state.completed} lượt. Bạn có thể xem lại ${history.length} lượt gần nhất.` :
+    history.length ? `Đã hoàn thành ${state.completed} lượt trên trình duyệt này.` : "Xem lại điểm và đáp án của các lượt đã nộp.";
+  app.innerHTML = `<div class="inner-page">
+    ${titleBlock("Lịch sử làm bài", summary)}
+    ${history.length ? `<section class="card" aria-label="Các lượt đã hoàn thành">
+      <ul class="history-list">${history.map((attempt, index) => {
+        const stats = score(attempt);
+        return `<li class="history-row">
+          <span><strong>${attemptName(attempt)}</strong><small>${dateFormat.format(attempt.finishedAt)} · ${attempt.ids.length} câu</small></span>
+          <span class="tag">${stats.good}/${attempt.ids.length} đúng</span>
+          <button type="button" class="button secondary" data-history="${index}">Xem lại</button>
+        </li>`;
+      }).join("")}</ul>
+    </section>` : `<section class="card empty">
+      <h2>Chưa có lượt hoàn thành</h2>
+      <p>Nộp một lượt ôn tập để lưu kết quả ở đây.</p>
+      <button type="button" class="button primary" data-view="home">Tạo lượt ôn tập</button>
+    </section>`}
+  </div>`;
+  app.querySelector(".history-list")?.addEventListener("click", event => {
+    const button = event.target.closest("[data-history]");
+    if (!button) return;
+    displayedResult = history[Number(button.dataset.history)];
+    show("results");
+  });
+}
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("button[data-view]");
+  if (button) show(button.dataset.view);
+});
+
+show("home", false);
+</script>
+</body>
+</html>
+
