@@ -386,6 +386,7 @@ dialog p { margin-top: 9px; }
             <label class="mode-option"><input type="radio" name="mode" value="exam"><span><strong>Làm đề</strong><small>Xem đáp án sau khi nộp bài</small></span></label>
           </div>
         </fieldset>
+        <label class="check-row" style="margin-top:14px"><input id="shuffle-options" type="checkbox"><span>Trộn đáp án A/B/C/D</span></label>
         <div class="setup-actions">
           <label class="check-row"><input type="checkbox" id="random-order"><span>Chọn câu ngẫu nhiên</span></label>
           <button type="submit" class="button primary start-button"><span id="start-label">Bắt đầu ôn tập</span><span aria-hidden="true">→</span></button>
@@ -459,7 +460,7 @@ let displayedResult;
 
 function newState() {
   return {
-    settings: { count: 20, random: true },
+    settings: { count: 20, random: true, shuffleOptions: false },
     active: null,
     history: [],
     completed: 0,
@@ -474,6 +475,9 @@ function isValidCount(count, limit = questions.length) {
 function validAttempt(attempt) {
   return attempt && Array.isArray(attempt.ids) && isValidCount(attempt.ids.length) &&
     new Set(attempt.ids).size === attempt.ids.length && attempt.ids.every(id => bank.has(id)) &&
+    (attempt.optionOrders == null || (Array.isArray(attempt.optionOrders) && attempt.optionOrders.length === attempt.ids.length &&
+      attempt.optionOrders.every(order => Array.isArray(order) && order.length === 4 && new Set(order).size === 4 &&
+        order.every(n => Number.isInteger(n) && n >= 0 && n < 4)))) &&
     Array.isArray(attempt.answers) && attempt.answers.length === attempt.ids.length &&
     attempt.answers.every(answer => Number.isInteger(answer) && answer >= -1 && answer < letters.length) &&
     ["practice", "exam"].includes(attempt.mode) &&
@@ -489,7 +493,7 @@ function loadState() {
     const saved = JSON.parse(stored);
     const settings = saved?.settings;
     if (settings && isValidCount(settings.count)) {
-      fallback.settings = { count: settings.count, random: settings.random !== false };
+      fallback.settings = { count: settings.count, random: settings.random !== false, shuffleOptions: settings.shuffleOptions === true };
     }
     const active = saved?.active;
     if (validAttempt(active) && Number.isInteger(active.index) && active.index >= 0 &&
@@ -609,6 +613,7 @@ async function startRound(ids, mode, kind = "regular", groupSize) {
   }
   state.active = {
     ids, mode, kind, groupSize, index: 0,
+    optionOrders: state.settings.shuffleOptions ? ids.map(() => pickedIds([0, 1, 2, 3], 4, true)) : undefined,
     answers: Array(ids.length).fill(-1),
     checked: Array(ids.length).fill(false)
   };
@@ -694,6 +699,8 @@ function renderHome() {
   countInput.value = state.settings.count;
   app.querySelector("#count-range").textContent = `Từ 1 đến ${questions.length} câu`;
   randomInput.checked = state.settings.random;
+  const shuffleInput = form.querySelector("#shuffle-options");
+  shuffleInput.checked = state.settings.shuffleOptions;
 
   presets.innerHTML = counts.map(count =>
     `<button type="button" class="preset" data-count="${count}" aria-pressed="false">${count === questions.length ? "Tất cả" : count}</button>`
@@ -711,6 +718,7 @@ function renderHome() {
   function keepSettings() {
     if (isValidCount(countInput.valueAsNumber)) state.settings.count = countInput.valueAsNumber;
     state.settings.random = randomInput.checked;
+    state.settings.shuffleOptions = shuffleInput.checked;
     syncSettings();
     save();
   }
@@ -731,6 +739,22 @@ function renderHome() {
     void startRound(ids, form.elements.mode.value);
   });
   syncSettings();
+}
+
+function displayedAnswers(attempt, index) {
+  const original = bank.get(attempt.ids[index]);
+  const order = attempt.optionOrders?.[index];
+  const chosen = attempt.answers[index];
+  if (!order) return { question: original, selected: chosen };
+
+  const options = order.map(source => {
+    const text = original.options[source];
+    // Some choices refer to other choices by letter, e.g. "Phương án A, B đúng."
+    if (!/^Phương án [A-D](?:, [A-D])+ đúng\.$/.test(text)) return text;
+    return text.replace(/\b[A-D]\b/g, letter => letters[order.indexOf(letters.indexOf(letter))]);
+  });
+  const question = { ...original, options, answer: order.indexOf(original.answer) };
+  return { question, selected: order.indexOf(chosen) };
 }
 
 function optionMarkup(question, index, selected, revealed, interactive) {
@@ -797,8 +821,7 @@ function renderQuiz() {
 
   function paintQuestion() {
     const index = attempt.index;
-    const question = bank.get(attempt.ids[index]);
-    const selected = attempt.answers[index];
+    const { question, selected } = displayedAnswers(attempt, index);
     const practice = attempt.mode === "practice";
     const revealed = practice && attempt.checked[index];
     const isLast = index === total - 1;
@@ -844,7 +867,8 @@ function renderQuiz() {
   card.addEventListener("change", event => {
     const input = event.target.closest('input[name="answer"]');
     if (!input || attempt.checked[attempt.index]) return;
-    attempt.answers[attempt.index] = Number(input.value);
+    const position = Number(input.value);
+    attempt.answers[attempt.index] = attempt.optionOrders?.[attempt.index]?.[position] ?? position;
     if (attempt.mode === "practice") {
       checkAnswer();
       return;
@@ -910,6 +934,7 @@ async function submitRound() {
     mode: active.mode,
     kind: active.kind,
     groupSize: active.groupSize,
+    optionOrders: active.optionOrders,
     ids: active.ids,
     answers: active.answers
   };
@@ -1012,12 +1037,11 @@ function renderResults() {
     const visible = filter === "all" ? entries : entries.filter(entry => entry.status === filter);
     for (const button of filterButtons) button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
     list.innerHTML = visible.map(({ id, index, status }) => {
-      const question = bank.get(id);
-      const chosen = attempt.answers[index];
+      const { question, selected: chosen } = displayedAnswers(attempt, index);
       const detail = chosen < 0 ? "Bạn bỏ qua câu này." : `Bạn chọn ${letters[chosen]}.`;
       return reviewMarkup(question, `Câu ${index + 1} · HP1 số ${id}`,
         `<span class="tag ${status}">${statusName[status]}</span>`,
-        `${detail} Đáp án theo tài liệu là ${letters[question.answer]}.`, chosen);
+        `${detail} Đáp án đúng là ${letters[question.answer]}.`, chosen);
     }).join("") || '<p class="muted">Không có câu nào trong mục này.</p>';
   }
 
