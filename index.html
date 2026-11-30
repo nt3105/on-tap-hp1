@@ -314,6 +314,9 @@ dialog p { margin-top: 9px; }
 .footer { align-items: baseline; flex-wrap: wrap; }
 .site-credit { white-space: nowrap; }
 .site-credit strong { color: var(--accent-dark); }
+.group-card form { display: grid; gap: 6px; margin-top: 14px; }
+.group-card label { font-weight: 650; }
+.group-card input, .group-card select { width: 100%; min-width: 0; margin-bottom: 7px; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; }
 </style>
 <link rel="stylesheet" href="assets/phan-hoi.css?v=2">
 <link rel="preload" as="image" href="assets/phan-hoi-dung.webp">
@@ -394,6 +397,16 @@ dialog p { margin-top: 9px; }
         <p id="resume-description" class="muted"></p>
         <button type="button" class="button primary full" data-view="quiz">Làm tiếp <span aria-hidden="true">→</span></button>
       </section>
+      <section class="card group-card" aria-labelledby="group-title">
+        <h2 id="group-title">Ôn theo nhóm</h2>
+        <form id="group-form">
+          <label for="group-size">Số câu mỗi nhóm</label>
+          <input id="group-size" type="number" min="1" step="1" value="25" inputmode="numeric" required>
+          <label for="group-range">Chọn nhóm câu</label>
+          <select id="group-range" required></select>
+          <button class="button primary full" type="submit">Ôn nhóm này</button>
+        </form>
+      </section>
       <section class="card overview" aria-labelledby="overview-title">
         <h2 id="overview-title">Tiến độ của bạn</h2>
         <div class="stat-row"><span class="stat-icon stat-complete" aria-hidden="true">✓</span><span>Lượt đã hoàn thành</span><strong id="attempt-count">0</strong></div>
@@ -462,7 +475,8 @@ function validAttempt(attempt) {
     Array.isArray(attempt.answers) && attempt.answers.length === attempt.ids.length &&
     attempt.answers.every(answer => Number.isInteger(answer) && answer >= -1 && answer < letters.length) &&
     ["practice", "exam"].includes(attempt.mode) &&
-    ["regular", "mistakes", "skipped"].includes(attempt.kind);
+    ["regular", "mistakes", "skipped", "group"].includes(attempt.kind) &&
+    (attempt.kind !== "group" || isValidCount(attempt.groupSize));
 }
 
 function loadState() {
@@ -575,6 +589,7 @@ function pickedIds(ids, count, random) {
 }
 
 function attemptName(attempt) {
+  if (attempt.kind === "group") return `Ôn theo nhóm · Câu ${attempt.ids[0]}–${attempt.ids[attempt.ids.length - 1]}`;
   if (attempt.kind === "mistakes") return "Ôn câu sai";
   if (attempt.kind === "skipped") return "Làm lại câu bỏ qua";
   return attempt.mode === "exam" ? "Làm đề" : "Ôn tập";
@@ -584,19 +599,73 @@ function countAnswered(attempt) {
   return attempt.answers.filter(answer => answer >= 0).length;
 }
 
-async function startRound(ids, mode, kind = "regular") {
+async function startRound(ids, mode, kind = "regular", groupSize) {
   if (state.active) {
     const ready = await ask("Bắt đầu lượt mới?",
       "Lượt đang làm sẽ bị thay thế. Bạn có thể hủy để làm tiếp lượt đó.", "Bắt đầu lượt mới");
     if (!ready) return;
   }
   state.active = {
-    ids, mode, kind, index: 0,
+    ids, mode, kind, groupSize, index: 0,
     answers: Array(ids.length).fill(-1),
     checked: Array(ids.length).fill(false)
   };
   save();
   show("quiz");
+}
+
+function groupLabel(start, size) {
+  const last = Math.min(start + size, questions.length) - 1;
+  return `Câu ${questions[start].id}–${questions[last].id}`;
+}
+
+function nextGroupStart(attempt) {
+  return questions.findIndex(question => question.id === attempt.ids[attempt.ids.length - 1]) + 1;
+}
+
+function startGroup(start, size) {
+  if (!isValidCount(size) || !Number.isInteger(start) || start < 0 || start >= questions.length) return;
+  const ids = questions.slice(start, start + size).map(question => question.id);
+  if (state.active?.kind === "group" && state.active.groupSize === size && state.active.ids[0] === ids[0]) {
+    show("quiz");
+    return;
+  }
+  void startRound(ids, "practice", "group", size);
+}
+
+function setupGroupForm() {
+  const form = app.querySelector("#group-form");
+  const sizeInput = form.querySelector("#group-size");
+  const range = form.querySelector("#group-range");
+  const recent = state.history.find(attempt => attempt.kind === "group");
+  sizeInput.max = questions.length;
+  sizeInput.value = (state.active?.kind === "group" ? state.active.groupSize : recent?.groupSize) ?? 25;
+
+  function fillRanges() {
+    const size = sizeInput.valueAsNumber;
+    range.replaceChildren();
+    range.disabled = !isValidCount(size);
+    form.querySelector("button").disabled = range.disabled;
+    if (range.disabled) return;
+    for (let start = 0; start < questions.length; start += size) {
+      range.add(new Option(groupLabel(start, size), String(start)));
+    }
+    const active = state.active;
+    if (active?.kind === "group" && active.groupSize === size) {
+      range.value = String(questions.findIndex(question => question.id === active.ids[0]));
+    } else {
+      const last = state.history.find(attempt => attempt.kind === "group" && attempt.groupSize === size);
+      const next = last ? nextGroupStart(last) : 0;
+      range.value = String(next < questions.length ? next : 0);
+    }
+  }
+
+  sizeInput.addEventListener("input", fillRanges);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    startGroup(Number(range.value), sizeInput.valueAsNumber);
+  });
+  fillRanges();
 }
 
 function renderHome() {
@@ -611,6 +680,7 @@ function renderHome() {
       `${attemptName(state.active)} · Đã trả lời ${countAnswered(state.active)}/${state.active.ids.length} câu`;
   }
 
+  setupGroupForm();
   const form = app.querySelector("#setup-form");
   const presets = app.querySelector("#presets");
   const countInput = app.querySelector("#custom-count");
@@ -838,6 +908,7 @@ async function submitRound() {
     finishedAt,
     mode: active.mode,
     kind: active.kind,
+    groupSize: active.groupSize,
     ids: active.ids,
     answers: active.answers
   };
@@ -890,6 +961,7 @@ function renderResults() {
     return;
   }
   const attempt = displayedResult;
+  const nextStart = attempt.kind === "group" ? nextGroupStart(attempt) : questions.length;
   const stats = score(attempt);
   const total = attempt.ids.length;
   const percentage = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 }).format(stats.good * 100 / total);
@@ -908,7 +980,9 @@ function renderResults() {
           <div class="score-stat"><strong>${stats.blank}</strong><span>Bỏ qua</span></div>
         </div>
         <p class="score-note">Điểm tính trên ${total} câu của lượt này, gồm cả các câu bỏ qua.</p>
+        ${attempt.kind === "group" && nextStart === questions.length ? '<p class="score-note">Đây là nhóm cuối của học phần.</p>' : ""}
         <div class="result-actions">
+          ${nextStart < questions.length ? `<button type="button" class="button primary" id="next-group">Nhóm tiếp theo · ${groupLabel(nextStart, attempt.groupSize)}</button>` : ""}
           ${stats.bad ? '<button type="button" class="button primary" data-retry="bad">Ôn lại câu sai</button>' : ""}
           ${stats.blank ? '<button type="button" class="button secondary" data-retry="blank">Làm lại câu bỏ qua</button>' : ""}
           <button type="button" class="button secondary" data-view="home">Tạo lượt mới</button>
@@ -923,6 +997,7 @@ function renderResults() {
       <div class="review-list" id="result-list"></div>
     </section>
   </div>`;
+  app.querySelector("#next-group")?.addEventListener("click", () => startGroup(nextStart, attempt.groupSize));
   const list = app.querySelector("#result-list");
   const filterButtons = [...app.querySelectorAll("[data-filter]")];
   const entries = attempt.ids.map((id, index) => ({ id, index, status: questionStatus(attempt, index) }));
