@@ -11,13 +11,35 @@
   font-size: .95rem;
 }
 .answer-reaction.wrong { background: var(--bad-soft); color: var(--bad); }
-.answer-reaction::after {
+.review-body .answer-reaction::after {
   content: "";
   flex: 0 0 clamp(62px, 14vw, 84px);
   height: clamp(62px, 14vw, 84px);
   background: url("phan-hoi-dung.webp") center bottom / contain no-repeat;
 }
-.answer-reaction.wrong::after { background-image: url("phan-hoi-sai.webp"); }
+.review-body .answer-reaction.wrong::after { background-image: url("phan-hoi-sai.webp"); }
 .answer-reaction strong, .answer-reaction small { display: block; }
 .answer-reaction small { margin-top: 3px; font-weight: 500; font-size: .88rem; }
 .review-body .answer-reaction { margin: 0; }
+
+.reaction-pop {
+  position: fixed; inset: 0; margin: auto; width: 100%; height: 100%; max-width: none; max-height: none;
+  padding: 16px; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+  color: white; cursor: pointer; overflow: hidden;
+}
+.reaction-pop[open] { display: grid; place-items: center; }
+.reaction-pop::backdrop { background: rgb(10 10 21 / 86%); }
+.reaction-pop .reaction-stage { display: grid; justify-items: center; gap: 8px; }
+.reaction-pop img {
+  width: min(84vw, 56vh, 440px); height: auto; filter: drop-shadow(0 8px 18px #0007);
+  animation: reaction-burst 340ms cubic-bezier(.2,.85,.25,1) both;
+}
+.reaction-pop strong { font-size: clamp(1.65rem, 7vw, 3rem); line-height: 1.1; color: #a6f1cd; }
+.reaction-pop[data-wrong] strong { color: #ffb8ca; }
+.reaction-pop button { color: white; background: transparent; border: 0; padding: 10px 16px; font-size: .94rem; }
+@keyframes reaction-burst {
+  0% { transform: scale(.38) rotate(-6deg); }
+  55% { transform: scale(1.13) rotate(2deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@media (prefers-reduced-motion: reduce) { .reaction-pop img { animation: none; } }
