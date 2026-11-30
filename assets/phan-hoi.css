@@ -1,0 +1,23 @@
+.answer-reaction {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin: 12px 0 0;
+  background: var(--good-soft);
+  color: var(--good);
+  border-radius: 14px;
+  font-size: .95rem;
+}
+.answer-reaction.wrong { background: var(--bad-soft); color: var(--bad); }
+.answer-reaction::after {
+  content: "";
+  flex: 0 0 clamp(62px, 14vw, 84px);
+  height: clamp(62px, 14vw, 84px);
+  background: url("phan-hoi-dung.webp") center bottom / contain no-repeat;
+}
+.answer-reaction.wrong::after { background-image: url("phan-hoi-sai.webp"); }
+.answer-reaction strong, .answer-reaction small { display: block; }
+.answer-reaction small { margin-top: 3px; font-weight: 500; font-size: .88rem; }
+.review-body .answer-reaction { margin: 0; }

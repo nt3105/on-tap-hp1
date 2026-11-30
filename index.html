@@ -315,6 +315,7 @@ dialog p { margin-top: 9px; }
 .site-credit { white-space: nowrap; }
 .site-credit strong { color: var(--accent-dark); }
 </style>
+<link rel="stylesheet" href="assets/phan-hoi.css">
 </head>
 <body>
 <a class="skip-link" href="#app">Đến nội dung chính</a>
@@ -375,7 +376,7 @@ dialog p { margin-top: 9px; }
         <fieldset class="setup-group">
           <legend>Chế độ</legend>
           <div class="mode-grid">
-            <label class="mode-option"><input type="radio" name="mode" value="practice"><span><strong>Ôn tập</strong><small>Xem đáp án sau khi kiểm tra từng câu</small></span></label>
+            <label class="mode-option"><input type="radio" name="mode" value="practice"><span><strong>Ôn tập</strong><small>Xem đúng, sai ngay khi chọn đáp án</small></span></label>
             <label class="mode-option"><input type="radio" name="mode" value="exam"><span><strong>Làm đề</strong><small>Xem đáp án sau khi nộp bài</small></span></label>
           </div>
         </fieldset>
@@ -722,7 +723,6 @@ function renderQuiz() {
     const practice = attempt.mode === "practice";
     const revealed = practice && attempt.checked[index];
     const isLast = index === total - 1;
-    const correct = selected === question.answer;
     card.innerHTML = `<div class="quiz-top">
       <h1 class="quiz-title" tabindex="-1">Câu ${index + 1}/${total}</h1>
       <span class="tag">${attemptName(attempt)}</span>
@@ -732,13 +732,11 @@ function renderQuiz() {
     <fieldset class="answers" aria-labelledby="question-title">
       ${question.options.map((_, answerIndex) => optionMarkup(question, answerIndex, selected, revealed, true)).join("")}
     </fieldset>
-    ${revealed ? `<p class="feedback${correct ? "" : " wrong"}" id="answer-feedback" tabindex="-1">
-      ${correct ? "Chính xác." : `Bạn chọn ${letters[selected]}. Đáp án đúng là ${letters[question.answer]}.`}
-    </p>` : ""}
+    ${revealed ? answerReaction(question, selected, true) : ""}
     <div class="quiz-actions">
       <button type="button" class="button secondary" data-move="-1" ${index === 0 ? "disabled" : ""}><span aria-hidden="true">←</span> Câu trước</button>
       <div class="action-end">
-        ${practice && !revealed ? `<button type="button" class="button primary" data-check ${selected < 0 ? "disabled" : ""}>Kiểm tra đáp án</button>` : ""}
+        ${practice && !revealed && selected >= 0 ? `<button type="button" class="button primary" data-check>Kiểm tra đáp án</button>` : ""}
         ${isLast ? `<button type="button" class="button ${practice && !revealed ? "secondary" : "primary"}" data-submit-round>Nộp bài</button>` :
           `<button type="button" class="button ${practice && !revealed ? "secondary" : "primary"}" data-move="1">Câu sau <span aria-hidden="true">→</span></button>`}
       </div>
@@ -754,15 +752,26 @@ function renderQuiz() {
     focusHeading();
   }
 
+  function checkAnswer() {
+    attempt.checked[attempt.index] = true;
+    recordAnswer(attempt.ids[attempt.index], attempt.answers[attempt.index], Date.now());
+    save();
+    paintQuestion();
+    paintStatus();
+    card.querySelector("#answer-feedback").focus();
+  }
+
   card.addEventListener("change", event => {
     const input = event.target.closest('input[name="answer"]');
     if (!input || attempt.checked[attempt.index]) return;
     attempt.answers[attempt.index] = Number(input.value);
+    if (attempt.mode === "practice") {
+      checkAnswer();
+      return;
+    }
     for (const answer of card.querySelectorAll("label.answer")) {
       answer.classList.toggle("selected", answer.contains(input));
     }
-    const check = card.querySelector("[data-check]");
-    if (check) check.disabled = false;
     save();
     paintStatus();
   });
@@ -777,12 +786,7 @@ function renderQuiz() {
     } else if (button.hasAttribute("data-move")) {
       jumpTo(attempt.index + Number(button.dataset.move));
     } else if (button.hasAttribute("data-check") && attempt.answers[attempt.index] >= 0) {
-      attempt.checked[attempt.index] = true;
-      recordAnswer(attempt.ids[attempt.index], attempt.answers[attempt.index], Date.now());
-      save();
-      paintQuestion();
-      paintStatus();
-      card.querySelector("#answer-feedback").focus({ preventScroll: true });
+      checkAnswer();
     }
   });
   paintQuestion();
@@ -836,6 +840,14 @@ async function submitRound() {
   show("results");
 }
 
+function answerReaction(question, selected, interactive = false) {
+  const correct = selected === question.answer;
+  const explanation = correct ? "" : `<small>Bạn chọn ${letters[selected]}. Đáp án đúng là ${letters[question.answer]}.</small>`;
+  return `<p class="answer-reaction${correct ? "" : " wrong"}"${interactive ? ' id="answer-feedback" tabindex="-1"' : ""}>
+    <span><strong>${correct ? "Chính xác!" : "Chưa đúng rồi!"}</strong>${explanation}</span>
+  </p>`;
+}
+
 function reviewMarkup(question, heading, badge, detail, selected = -1) {
   return `<details class="review-item">
     <summary>
@@ -844,6 +856,7 @@ function reviewMarkup(question, heading, badge, detail, selected = -1) {
     </summary>
     <div class="review-body">
       ${question.options.map((_, index) => optionMarkup(question, index, selected, true, false)).join("")}
+      ${selected >= 0 ? answerReaction(question, selected) : ""}
       <p class="review-summary">${detail}</p>
     </div>
   </details>`;
@@ -929,7 +942,7 @@ function renderMistakes() {
     ${titleBlock("Câu sai", "Các câu từng trả lời sai sẽ được gỡ khỏi danh sách khi bạn làm đúng ở lượt sau.")}
     ${total === 0 ? `<section class="card empty">
       <h2>Chưa có câu sai cần ôn</h2>
-      <p>Câu trả lời sai sẽ xuất hiện ở đây sau khi kiểm tra đáp án hoặc nộp bài.</p>
+      <p>Câu trả lời sai sẽ xuất hiện ở đây sau khi chọn đáp án trong phần ôn tập hoặc nộp bài.</p>
       <button type="button" class="button primary" data-view="home">Tạo lượt ôn tập</button>
     </section>` : `<section class="card">
       <form id="mistake-form" class="bank-controls">
