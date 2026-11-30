@@ -854,7 +854,7 @@ function showReactionPop(correct) {
   const portrait = dialog.querySelector("img");
   portrait.src = correct ? dialog.dataset.correctSrc : dialog.dataset.wrongSrc;
   dialog.toggleAttribute("data-wrong", !correct);
-  dialog.querySelector("strong").textContent = correct ? "Chính xác!" : "Sai rồi!";
+  dialog.querySelector("strong").textContent = correct ? "Tốt" : "Thằng Ngu";
   dialog.showModal();
   const timeout = window.setTimeout(() => dialog.close(), 1400);
   dialog.addEventListener("close", () => window.clearTimeout(timeout), { once: true });
