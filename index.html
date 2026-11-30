@@ -428,6 +428,7 @@ dialog p { margin-top: 9px; }
     </div>
   </form>
 </dialog>
+<audio id="wrong-answer-sound" preload="auto" src="assets/tra-loi-sai.m4a"></audio>
 <dialog id="reaction-pop" class="reaction-pop" aria-labelledby="reaction-title" data-correct-src="assets/phan-hoi-dung.webp" data-wrong-src="assets/phan-hoi-sai.webp">
   <div class="reaction-stage">
     <img alt=""><strong id="reaction-title"></strong>
@@ -921,6 +922,11 @@ async function submitRound() {
 }
 
 function showReactionPop(correct) {
+  const sound = document.getElementById("wrong-answer-sound");
+  if (!correct) {
+    sound.currentTime = 0;
+    sound.play().catch(() => {});
+  }
   const dialog = document.getElementById("reaction-pop");
   const portrait = dialog.querySelector("img");
   portrait.src = correct ? dialog.dataset.correctSrc : dialog.dataset.wrongSrc;
