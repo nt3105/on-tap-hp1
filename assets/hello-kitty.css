@@ -25,10 +25,8 @@ body {
   color: var(--accent-dark); border: 2px solid #edbbcb; box-shadow: 0 6px 0 #f6dce4;
 }
 .hero::before {
-  inset: 0 3% 0 48%;
-  background:
-    url("kitty-study.webp") center / auto 88% no-repeat,
-    radial-gradient(ellipse closest-side, #fffafa 0 83%, #f7bccf 84% 86%, transparent 87%) center / 100% 98% no-repeat;
+  inset: 0 0 0 42%;
+  background: linear-gradient(90deg, #fff0f4, transparent 13%), url("nen-on-tap.webp") center 50% / cover no-repeat;
 }
 .hero::after { content: none; }
 .hero-kicker { color: var(--accent-dark); }
@@ -48,8 +46,8 @@ body {
 .footer { color: #71515e; }
 @media (max-width: 700px) {
   .hero::before {
-    width: 100%; height: clamp(142px, 40vw, 210px);
-    background-size: auto 87%, 80% 99%;
+    width: 100%; height: clamp(160px, 47vw, 260px);
+    background-image: linear-gradient(0deg, #fff0f4, transparent 13%), url("nen-on-tap.webp");
   }
   .hero-copy { padding-top: 10px; }
 }
