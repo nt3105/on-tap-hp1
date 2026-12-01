@@ -51,3 +51,35 @@ body {
   }
   .hero-copy { padding-top: 10px; }
 }
+
+/* Shared Kitty stationery for both courses. */
+.brand-mark {
+  background: #fff2f6 url("kitty-study.webp") center / contain no-repeat;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #edbbc9;
+}
+.brand-mark i { display: none; }
+.page-heading {
+  position: relative;
+  padding: 16px clamp(80px, 15vw, 122px) 16px 18px;
+  border: 1px solid #edbbcb;
+  border-radius: 18px;
+  background: linear-gradient(105deg,#fffafd 42%,#ffe5ee);
+}
+.page-heading::after {
+  content: "";
+  position: absolute;
+  inset: 5px 12px 5px auto;
+  width: clamp(54px, 12vw, 92px);
+  background: url("kitty-study.webp") center / contain no-repeat;
+  pointer-events: none;
+}
+.quiz-title::after {
+  content: "";
+  display: inline-block;
+  width: 1.4em;
+  height: 1.4em;
+  margin-inline-start: .35em;
+  vertical-align: middle;
+  background: url("kitty-study.webp") center / contain no-repeat;
+}
