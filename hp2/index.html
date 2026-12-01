@@ -323,7 +323,7 @@ dialog p { margin-top: 9px; }
 <link rel="preload" as="image" href="../assets/phan-hoi-dung.webp">
 <link rel="preload" as="image" href="../assets/phan-hoi-sai.webp">
 <link rel="stylesheet" href="../assets/hello-kitty.css?v=photo-wallpaper">
-<link rel="stylesheet" href="../assets/bang-xep-hang.css">
+<link rel="stylesheet" href="../assets/bang-xep-hang.css?v=medals">
 </head>
 <body>
 <a class="skip-link" href="#app">Đến nội dung chính</a>
@@ -735,7 +735,13 @@ async function loadMockBoard(board) {
       row.value = rank;
       row.dataset.rank = rank;
       row.innerHTML = '<span class="position"></span><span class="rank-name"></span><span class="rank-score"><b></b><small>/40</small></span>';
-      row.querySelector(".position").textContent = rank;
+      const position = row.querySelector(".position");
+      position.textContent = ["🥇", "🥈", "🥉"][rank - 1] ?? String(rank);
+      position.setAttribute("aria-hidden", "true");
+      const rankLabel = document.createElement("span");
+      rankLabel.className = "rank-sr-only";
+      rankLabel.textContent = "Hạng " + rank + ", ";
+      row.prepend(rankLabel);
       row.querySelector(".rank-name").textContent = name;
       row.querySelector("b").textContent = score;
       list.append(row);

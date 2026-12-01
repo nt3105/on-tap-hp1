@@ -15,3 +15,10 @@
 #mock-board .rank-score{color:#91284e;background:#ffe7f0;border-radius:99px;padding:.25rem .64rem;font-weight:700;font-variant-numeric:tabular-nums}
 #mock-board .rank-score small{font-size:.8em;font-weight:500}
 #mock-board .rank-empty{margin:.15rem 0;padding:1rem;text-align:center;border:1px dashed #e8b7c9;border-radius:.8rem;color:#755364}
+
+#mock-board .rank-sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#mock-board li:is([data-rank="1"],[data-rank="2"],[data-rank="3"]){border-radius:.8rem;margin:.18rem 0;padding:.55rem .45rem;border-bottom:0}
+#mock-board [data-rank="1"]{background:linear-gradient(100deg,#fff0c9,#fff9ed)}
+#mock-board [data-rank="2"]{background:linear-gradient(100deg,#e9edf5,#f7f8fc)}
+#mock-board [data-rank="3"]{background:linear-gradient(100deg,#f8dfd0,#fff6f0)}
+#mock-board li:is([data-rank="1"],[data-rank="2"],[data-rank="3"]) .position{font-size:1.6rem;background:transparent;line-height:1.25}
