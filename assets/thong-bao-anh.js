@@ -13,12 +13,20 @@
   }
   if (acknowledged()) return;
   const dialog = document.getElementById("reload-notice");
-  dialog.showModal();
-  remember();
-  dialog.querySelector("button").addEventListener("click", () => {
+  function reloadOnce() {
     remember();
     url.searchParams.set(key,"1");
     location.replace(url.href);
+  }
+  if (document.hidden) {
+    reloadOnce();
+    return;
+  }
+  dialog.showModal();
+  remember();
+  dialog.querySelector("button").addEventListener("click", reloadOnce);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && dialog.open) reloadOnce();
   });
   window.addEventListener("storage", event => {
     if (event.key === key && event.newValue === "1" && dialog.open) dialog.close();
