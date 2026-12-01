@@ -14,7 +14,7 @@
   if (acknowledged()) return;
   const dialog = document.getElementById("reload-notice");
   dialog.showModal();
-  dialog.addEventListener("cancel", remember);
+  remember();
   dialog.querySelector("button").addEventListener("click", () => {
     remember();
     url.searchParams.set(key,"1");
