@@ -1009,8 +1009,8 @@ function showReactionPop(correct) {
   playReactionSound(correct);
   const dialog = document.getElementById("reaction-pop");
   const portrait = dialog.querySelector("img");
-  const photos = correct ? [dialog.dataset.correctSrc, dialog.dataset.correctExtra]
-                         : [dialog.dataset.wrongSrc, dialog.dataset.wrongExtra];
+  const photos = [dialog.dataset.correctSrc, dialog.dataset.correctExtra,
+                  dialog.dataset.wrongSrc, dialog.dataset.wrongExtra];
   portrait.src = photos[Math.floor(Math.random() * photos.length)];
   dialog.toggleAttribute("data-wrong", !correct);
   dialog.querySelector("strong").textContent = correct ? "Tốt" : "Thằng Ngu";
