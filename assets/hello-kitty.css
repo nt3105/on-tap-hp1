@@ -10,8 +10,8 @@
 }
 body {
   background-color: #fff2f6;
-  background-image: linear-gradient(#fff2f6c9, #fff2f6c9), url("kitty-wallpaper.webp"), radial-gradient(#d990aa 1.2px, transparent 1.3px);
-  background-size: auto, 240px 192px, 16px 16px;
+  background-image: linear-gradient(#fff2f65e, #fff2f65e), url("kitty-wallpaper.webp"), radial-gradient(#d990aa 1.2px, transparent 1.3px);
+  background-size: auto, clamp(155px, 17vw, 210px) auto, 16px 16px;
 }
 .site-header { background: #fffafb; border-bottom: 2px solid #efd1da; }
 .brand-mark { background: #ffe5ec; color: #cc2858; box-shadow: inset 0 0 0 1px #edb4c6; }
@@ -82,4 +82,34 @@ body {
   margin-inline-start: .35em;
   vertical-align: middle;
   background: url("kitty-study.webp") center / contain no-repeat;
+}
+
+/* Gingham edges and scalloped stationery trim. */
+:root {
+  --kitty-check: repeating-linear-gradient(0deg, transparent 0 7px, #ef89ac26 7px 14px),
+                repeating-linear-gradient(90deg, transparent 0 7px, #ef89ac26 7px 14px);
+}
+.site-header, .footer {
+  background-color: #fff4f8;
+  background-image: var(--kitty-check);
+}
+.tabs { background-color: #fff9fb; }
+.card {
+  background-color: #fff;
+  background-image: radial-gradient(circle at 6px 0, #f5bed1 0 3px, transparent 3.6px);
+  background-position: top left;
+  background-size: 12px 6px;
+  background-repeat: repeat-x;
+}
+.page-heading {
+  background-image: linear-gradient(100deg, #fff9fc 28%, #fff5f8dd 68%, transparent), var(--kitty-check);
+  background-color: #ffe9f2;
+}
+.hero-chip { border-style: dashed; }
+.footer {
+  border-top: 2px dashed #df9ab3;
+  padding-block: 1rem;
+}
+@media (max-width: 700px) {
+  body { background-size: auto, 148px auto, 16px 16px; }
 }
