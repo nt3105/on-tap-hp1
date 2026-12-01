@@ -460,7 +460,18 @@ const bank = new Map(questions.map(question => [question.id, question]));
 const letters = ["A", "B", "C", "D"];
 const storeKey = "hp2-study-v1";
 const firstMockIds = [1, 2, 3, 4, 16, 21, 36, 44, 46, 51, 61, 66, 71, 76, 81, 86, 96, 106, 111, 121, 126, 128, 129, 146, 151, 157, 166, 171, 181, 183, 186, 187, 188, 191, 221, 226, 236, 238, 249, 250];
-const mockTopicEnds = [35, 71, 107, 142, 178, 218, 250];
+// Nearby question IDs cover related material. Draw one question from each band per paper.
+const remainingMockIds = questions.map(question => question.id).filter(id => !firstMockIds.includes(id));
+const mockPaperCount = Math.ceil(questions.length / firstMockIds.length);
+const mockPapers = [firstMockIds];
+for (let paper = 0; paper < mockPaperCount - 1; paper++) {
+  const ids = firstMockIds.map((_, band) => {
+    const start = Math.floor(band * remainingMockIds.length / firstMockIds.length);
+    const end = Math.floor((band + 1) * remainingMockIds.length / firstMockIds.length);
+    return remainingMockIds[start + paper % (end - start)];
+  });
+  mockPapers.push(ids);
+}
 const historyLimit = 40;
 const app = document.getElementById("app");
 const dialog = document.getElementById("confirm-dialog");
@@ -510,10 +521,8 @@ function loadState() {
       fallback.settings = { count: settings.count, random: settings.random !== false, shuffleOptions: settings.shuffleOptions === true };
     }
     const paper = saved?.mockPaper;
-    if (Number.isSafeInteger(paper?.number) && paper.number > 0 &&
-        Array.isArray(paper.ids) && paper.ids.length === firstMockIds.length &&
-        new Set(paper.ids).size === paper.ids.length && paper.ids.every(id => bank.has(id))) {
-      fallback.mockPaper = paper;
+    if (Number.isSafeInteger(paper?.number) && paper.number >= 1 && paper.number <= mockPaperCount) {
+      fallback.mockPaper = { number: paper.number, ids: mockPapers[paper.number - 1] };
     }
     const active = saved?.active;
     if (validAttempt(active) && Number.isInteger(active.index) && active.index >= 0 &&
@@ -696,18 +705,13 @@ function setupGroupForm() {
   fillRanges();
 }
 
-function changeMockPaper(previousIds) {
-  const previous = new Set(previousIds);
-  let lower = 0;
-  const ids = [];
-  for (const upper of mockTopicEnds) {
-    const inTopic = id => id > lower && id <= upper;
-    const count = firstMockIds.filter(inTopic).length;
-    const pool = questions.map(question => question.id).filter(id => inTopic(id) && !previous.has(id));
-    ids.push(...pickedIds(pool, count, true));
-    lower = upper;
-  }
-  state.mockPaper = { number: state.mockPaper.number + 1, ids };
+function changeMockLabel(number) {
+  return number === mockPaperCount ? "Đổi đề · Về đề 1" : "Đổi đề";
+}
+
+function changeMockPaper(currentNumber) {
+  const number = currentNumber % mockPaperCount + 1;
+  state.mockPaper = { number, ids: mockPapers[number - 1] };
   save();
 }
 
@@ -727,12 +731,13 @@ function renderHome() {
   const isCurrentMock = () => state.active?.kind === "mock" &&
     state.mockPaper.ids.every((id, index) => state.active.ids[index] === id);
   function updateMockCard() {
-    app.querySelector("#mock-status").textContent = `Đề số ${state.mockPaper.number} · 40 câu theo chủ đề. Nộp bài để xem điểm.`;
+    app.querySelector("#mock-status").textContent = `Đề ${state.mockPaper.number}/${mockPaperCount} · 40 câu theo chủ đề. Nộp bài để xem điểm.`;
+    app.querySelector("#change-mock").textContent = changeMockLabel(state.mockPaper.number);
     startMock.textContent = isCurrentMock() ? "Làm tiếp đề này" : "Làm đề 40 câu";
   }
   updateMockCard();
   app.querySelector("#change-mock").addEventListener("click", () => {
-    changeMockPaper(state.mockPaper.ids);
+    changeMockPaper(state.mockPaper.number);
     updateMockCard();
   });
   startMock.addEventListener("click", () => {
@@ -1040,6 +1045,9 @@ function renderResults() {
     return;
   }
   const attempt = displayedResult;
+  const mockIndex = attempt.kind === "mock" ? mockPapers.findIndex(ids =>
+    ids.length === attempt.ids.length && ids.every((id, index) => id === attempt.ids[index])) : -1;
+  const mockNumber = mockIndex >= 0 ? mockIndex + 1 : state.mockPaper.number;
   const nextStart = attempt.kind === "group" ? nextGroupStart(attempt) : questions.length;
   const stats = score(attempt);
   const total = attempt.ids.length;
@@ -1061,7 +1069,7 @@ function renderResults() {
         <p class="score-note">Điểm tính trên ${total} câu của lượt này, gồm cả các câu bỏ qua.</p>
         ${attempt.kind === "group" && nextStart === questions.length ? '<p class="score-note">Đây là nhóm cuối của học phần.</p>' : ""}
         <div class="result-actions">
-          ${attempt.kind === "mock" ? '<button type="button" class="button primary" id="change-finished-mock">Đổi đề</button>' : ""}
+          ${attempt.kind === "mock" ? `<button type="button" class="button primary" id="change-finished-mock">${changeMockLabel(mockNumber)}</button>` : ""}
           ${nextStart < questions.length ? `<button type="button" class="button primary" id="next-group">Nhóm tiếp theo · ${groupLabel(nextStart, attempt.groupSize)}</button>` : ""}
           ${stats.bad ? '<button type="button" class="button primary" data-retry="bad">Ôn lại câu sai</button>' : ""}
           ${stats.blank ? '<button type="button" class="button secondary" data-retry="blank">Làm lại câu bỏ qua</button>' : ""}
@@ -1078,7 +1086,7 @@ function renderResults() {
     </section>
   </div>`;
   app.querySelector("#change-finished-mock")?.addEventListener("click", () => {
-    changeMockPaper(attempt.ids);
+    changeMockPaper(mockNumber);
     show("home");
     app.querySelector("#start-mock").focus();
   });
