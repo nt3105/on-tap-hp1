@@ -8,13 +8,14 @@ function normalizeLookupText(value) {
 function renderLookup() {
   const index = questions.map(question => ({
     question,
-    searchable: normalizeLookupText([question.text, ...question.options].join(" "))
+    fields: [question.text, ...question.options].map(text => " " + normalizeLookupText(text).replace(/[^a-z0-9]+/g, " "))
   }));
   app.innerHTML = `<div class="inner-page">
-    ${titleBlock("Tra câu hỏi", "Tìm theo số câu, nội dung câu hỏi hoặc phương án trả lời.")}
+    ${titleBlock("Tra câu hỏi", "Gõ số câu hoặc vài từ bạn nhớ. Thêm từ để lọc bớt câu.")}
     <section class="card lookup">
       <label for="lookup-query"><strong>Tìm câu hỏi</strong></label>
       <input id="lookup-query" type="search" placeholder="Nhập số câu hoặc từ khóa" autocomplete="off">
+      <label style="display:flex;align-items:center;gap:.5rem;margin-top:.65rem"><input type="checkbox" id="lookup-options" style="width:auto;min-height:0"> Tìm cả trong đáp án</label>
       <fieldset class="setup-group">
         <legend>Lọc theo đáp án đúng</legend>
         <div class="filters" id="lookup-filters">
@@ -29,6 +30,7 @@ function renderLookup() {
   </div>`;
 
   const input = app.querySelector("#lookup-query");
+  const options = app.querySelector("#lookup-options");
   const filters = app.querySelector("#lookup-filters");
   const count = app.querySelector(".lookup-count");
   const list = app.querySelector(".review-list");
@@ -38,7 +40,7 @@ function renderLookup() {
   let shown = 0;
 
   function appendResults() {
-    const page = matches.slice(shown, shown + 25);
+    const page = matches.slice(shown, shown + 8);
     list.insertAdjacentHTML("beforeend", page.map(({ question }) => {
       const letter = letters[question.answer];
       return reviewMarkup(question, `Câu ${question.id}`,
@@ -54,9 +56,17 @@ function renderLookup() {
     const query = normalizeLookupText(input.value);
     const number = /^(?:(cau)\s*|#)?(\d+)$/.exec(query);
     const useId = number && (number[1] || query.startsWith("#") || Number(number[2]) <= questions.length);
-    matches = index.filter(({ question, searchable }) =>
-      (answer === -1 || question.answer === answer) &&
-      (useId ? question.id === Number(number[2]) : searchable.includes(query)));
+    const words = query.match(/[a-z0-9]+/g) || [];
+    const phrase = " " + words.join(" ");
+    matches = index.filter(({ question, fields }) => {
+      if (answer !== -1 && question.answer !== answer) return false;
+      if (useId) return question.id === Number(number[2]);
+      const containsWords = field => words.every(word => field.includes(" " + word));
+      return containsWords(fields[0]) || (options.checked && fields.slice(1).some(containsWords));
+    });
+    if (words.length && !useId) {
+      matches.sort((a, b) => Number(b.fields[0].includes(phrase)) - Number(a.fields[0].includes(phrase)));
+    }
     shown = 0;
     list.replaceChildren();
     count.textContent = matches.length ? `${matches.length} câu hỏi` : "Không tìm thấy câu nào. Thử đổi từ khóa hoặc chọn Tất cả.";
@@ -64,6 +74,7 @@ function renderLookup() {
   }
 
   input.addEventListener("input", search);
+  options.addEventListener("change", search);
   filters.addEventListener("click", event => {
     const selected = event.target.closest("[data-answer]");
     if (!selected) return;
