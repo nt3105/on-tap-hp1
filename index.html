@@ -402,8 +402,11 @@ dialog p { margin-top: 9px; }
       </section>
       <section class="card" id="de-trong-tam" aria-labelledby="mock-title">
         <h2 id="mock-title">Đề ôn trọng tâm HP1</h2>
-        <p class="muted">40 câu chọn lọc theo chủ đề. Nộp bài để xem điểm và đáp án.</p>
-        <button type="button" class="button primary full" id="start-mock" style="margin-top:12px">Làm đề 40 câu</button>
+        <p class="muted" id="mock-status" aria-live="polite"></p>
+        <div class="result-actions">
+          <button type="button" class="button primary" id="start-mock">Làm đề 40 câu</button>
+          <button type="button" class="button secondary" id="change-mock">Đổi đề</button>
+        </div>
       </section>
       <section class="card group-card" aria-labelledby="group-title">
         <h2 id="group-title">Ôn theo nhóm</h2>
@@ -456,6 +459,8 @@ const questions = JSON.parse(document.getElementById("question-bank").textConten
 const bank = new Map(questions.map(question => [question.id, question]));
 const letters = ["A", "B", "C", "D"];
 const storeKey = "hp1-study-v1";
+const firstMockIds = [1, 2, 6, 18, 19, 26, 35, 54, 56, 58, 71, 76, 91, 96, 111, 116, 126, 146, 158, 171, 184, 201, 213, 216, 233, 251, 261, 266, 271, 281, 286, 296, 303, 331, 336, 351, 366, 371, 372, 381];
+const mockTopicEnds = [7, 47, 81, 114, 154, 189, 243, 280, 330, 366, 400];
 const historyLimit = 40;
 const app = document.getElementById("app");
 const dialog = document.getElementById("confirm-dialog");
@@ -469,6 +474,7 @@ let displayedResult;
 function newState() {
   return {
     settings: { count: 20, random: true, shuffleOptions: false },
+    mockPaper: { number: 1, ids: firstMockIds },
     active: null,
     history: [],
     completed: 0,
@@ -502,6 +508,12 @@ function loadState() {
     const settings = saved?.settings;
     if (settings && isValidCount(settings.count)) {
       fallback.settings = { count: settings.count, random: settings.random !== false, shuffleOptions: settings.shuffleOptions === true };
+    }
+    const paper = saved?.mockPaper;
+    if (Number.isSafeInteger(paper?.number) && paper.number > 0 &&
+        Array.isArray(paper.ids) && paper.ids.length === firstMockIds.length &&
+        new Set(paper.ids).size === paper.ids.length && paper.ids.every(id => bank.has(id))) {
+      fallback.mockPaper = paper;
     }
     const active = saved?.active;
     if (validAttempt(active) && Number.isInteger(active.index) && active.index >= 0 &&
@@ -684,6 +696,21 @@ function setupGroupForm() {
   fillRanges();
 }
 
+function changeMockPaper(previousIds) {
+  const previous = new Set(previousIds);
+  let lower = 0;
+  const ids = [];
+  for (const upper of mockTopicEnds) {
+    const inTopic = id => id > lower && id <= upper;
+    const count = firstMockIds.filter(inTopic).length;
+    const pool = questions.map(question => question.id).filter(id => inTopic(id) && !previous.has(id));
+    ids.push(...pickedIds(pool, count, true));
+    lower = upper;
+  }
+  state.mockPaper = { number: state.mockPaper.number + 1, ids };
+  save();
+}
+
 function renderHome() {
   const template = document.getElementById("home-template");
   app.replaceChildren(template.content.cloneNode(true));
@@ -696,10 +723,21 @@ function renderHome() {
       `${attemptName(state.active)} · Đã trả lời ${countAnswered(state.active)}/${state.active.ids.length} câu`;
   }
 
-  app.querySelector("#start-mock").addEventListener("click", () => {
-    const ids = [1, 2, 6, 18, 19, 26, 35, 54, 56, 58, 71, 76, 91, 96, 111, 116, 126, 146, 158, 171, 184, 201, 213, 216, 233, 251, 261, 266, 271, 281, 286, 296, 303, 331, 336, 351, 366, 371, 372, 381];
-    if (state.active?.kind === "mock") show("quiz");
-    else void startRound(ids, "exam", "mock");
+  const startMock = app.querySelector("#start-mock");
+  const isCurrentMock = () => state.active?.kind === "mock" &&
+    state.mockPaper.ids.every((id, index) => state.active.ids[index] === id);
+  function updateMockCard() {
+    app.querySelector("#mock-status").textContent = `Đề số ${state.mockPaper.number} · 40 câu theo chủ đề. Nộp bài để xem điểm.`;
+    startMock.textContent = isCurrentMock() ? "Làm tiếp đề này" : "Làm đề 40 câu";
+  }
+  updateMockCard();
+  app.querySelector("#change-mock").addEventListener("click", () => {
+    changeMockPaper(state.mockPaper.ids);
+    updateMockCard();
+  });
+  startMock.addEventListener("click", () => {
+    if (isCurrentMock()) show("quiz");
+    else void startRound(state.mockPaper.ids.slice(), "exam", "mock");
   });
   setupGroupForm();
   const form = app.querySelector("#setup-form");
@@ -1023,6 +1061,7 @@ function renderResults() {
         <p class="score-note">Điểm tính trên ${total} câu của lượt này, gồm cả các câu bỏ qua.</p>
         ${attempt.kind === "group" && nextStart === questions.length ? '<p class="score-note">Đây là nhóm cuối của học phần.</p>' : ""}
         <div class="result-actions">
+          ${attempt.kind === "mock" ? '<button type="button" class="button primary" id="change-finished-mock">Đổi đề</button>' : ""}
           ${nextStart < questions.length ? `<button type="button" class="button primary" id="next-group">Nhóm tiếp theo · ${groupLabel(nextStart, attempt.groupSize)}</button>` : ""}
           ${stats.bad ? '<button type="button" class="button primary" data-retry="bad">Ôn lại câu sai</button>' : ""}
           ${stats.blank ? '<button type="button" class="button secondary" data-retry="blank">Làm lại câu bỏ qua</button>' : ""}
@@ -1038,6 +1077,11 @@ function renderResults() {
       <div class="review-list" id="result-list"></div>
     </section>
   </div>`;
+  app.querySelector("#change-finished-mock")?.addEventListener("click", () => {
+    changeMockPaper(attempt.ids);
+    show("home");
+    app.querySelector("#start-mock").focus();
+  });
   app.querySelector("#next-group")?.addEventListener("click", () => startGroup(nextStart, attempt.groupSize, attempt.mode));
   const list = app.querySelector("#result-list");
   const filterButtons = [...app.querySelectorAll("[data-filter]")];
