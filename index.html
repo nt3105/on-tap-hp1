@@ -402,11 +402,16 @@ dialog p { margin-top: 9px; }
       </section>
       <section class="card" id="de-trong-tam" aria-labelledby="mock-title">
         <h2 id="mock-title">Đề ôn trọng tâm HP1</h2>
+        <label for="mock-name">Tên trên bảng xếp hạng</label>
+        <input id="mock-name" type="text" maxlength="64" autocomplete="nickname" placeholder="Ví dụ: Tú hoặc An" required style="width:100%;box-sizing:border-box;padding:.7rem;border:1px solid #dba9b9;border-radius:.75rem;font:inherit">
         <p class="muted" id="mock-status" aria-live="polite"></p>
         <div class="result-actions">
           <button type="button" class="button primary" id="start-mock">Làm đề 40 câu</button>
           <button type="button" class="button secondary" id="change-mock">Đổi đề</button>
         </div>
+        <h3>Bảng xếp hạng HP1</h3>
+        <p class="muted">Điểm cao nhất của mỗi tên · 40 câu</p>
+        <div id="mock-board" aria-live="polite"></div>
       </section>
       <section class="card group-card" aria-labelledby="group-title">
         <h2 id="group-title">Ôn theo nhóm</h2>
@@ -635,14 +640,14 @@ function countAnswered(attempt) {
   return attempt.answers.filter(answer => answer >= 0).length;
 }
 
-async function startRound(ids, mode, kind = "regular", groupSize) {
+async function startRound(ids, mode, kind = "regular", groupSize, playerName) {
   if (state.active) {
     const ready = await ask("Bắt đầu lượt mới?",
       "Lượt đang làm sẽ bị thay thế. Bạn có thể hủy để làm tiếp lượt đó.", "Bắt đầu lượt mới");
     if (!ready) return;
   }
   state.active = {
-    ids, mode, kind, groupSize, index: 0,
+    ids, mode, kind, groupSize, playerName, index: 0,
     optionOrders: state.settings.shuffleOptions ? ids.map(() => pickedIds([0, 1, 2, 3], 4, true)) : undefined,
     answers: Array(ids.length).fill(-1),
     checked: Array(ids.length).fill(false)
@@ -705,6 +710,51 @@ function setupGroupForm() {
   fillRanges();
 }
 
+const rankEndpoint = "https://bxh-hp-nt3105.guidingessay8.chatgpt.site/hp1";
+
+async function loadMockBoard(board) {
+  board.textContent = "Đang tải điểm…";
+  try {
+    const response = await fetch(rankEndpoint);
+    if (!response.ok) throw Error();
+    const rows = await response.json();
+    if (!rows.length) { board.textContent = "Chưa có điểm. Bạn có thể là người đầu tiên!"; return; }
+    const list = document.createElement("ol");
+    let rank = 1;
+    rows.forEach(({name, score}, index) => {
+      if (index && score !== rows[index-1].score) rank = index + 1;
+      const row = document.createElement("li");
+      row.value = rank;
+      row.textContent = name + " · " + score + "/40";
+      list.append(row);
+    });
+    board.replaceChildren(list);
+  } catch {
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "button secondary";
+    retry.textContent = "Tải lại bảng xếp hạng";
+    retry.onclick = () => loadMockBoard(board);
+    board.replaceChildren("Chưa tải được điểm. ", retry);
+  }
+}
+
+async function publishMockScore(attempt, paper, status) {
+  status.textContent = "Đang gửi điểm…";
+  try {
+    const response = await fetch(rankEndpoint, { method: "POST", headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({name:attempt.playerName, paper, answers:attempt.answers}) });
+    if (!response.ok) throw Error();
+    status.textContent = "Đã ghi nhận kết quả của " + attempt.playerName + " trên bảng xếp hạng.";
+  } catch {
+    const retry = document.createElement("button");
+    retry.className = "button secondary";
+    retry.textContent = "Gửi lại điểm";
+    retry.onclick = () => publishMockScore(attempt, paper, status);
+    status.replaceChildren("Chưa gửi được điểm. ", retry);
+  }
+}
+
 function changeMockLabel(number) {
   return number === mockPaperCount ? "Đổi đề · Về đề 1" : "Đổi đề";
 }
@@ -735,14 +785,25 @@ function renderHome() {
     app.querySelector("#change-mock").textContent = changeMockLabel(state.mockPaper.number);
     startMock.textContent = isCurrentMock() ? "Làm tiếp đề này" : "Làm đề 40 câu";
   }
+  const nameInput = app.querySelector("#mock-name");
+  nameInput.value = state.active?.playerName ?? state.history.find(item => item.playerName)?.playerName ?? "";
+  nameInput.oninput = () => nameInput.setCustomValidity("");
+  void loadMockBoard(app.querySelector("#mock-board"));
   updateMockCard();
   app.querySelector("#change-mock").addEventListener("click", () => {
     changeMockPaper(state.mockPaper.number);
     updateMockCard();
   });
   startMock.addEventListener("click", () => {
-    if (isCurrentMock()) show("quiz");
-    else void startRound(state.mockPaper.ids.slice(), "exam", "mock");
+    if (isCurrentMock() && state.active.playerName) { show("quiz"); return; }
+    const name = nameInput.value.normalize("NFC").trim().replace(/\s+/gu," ");
+    if ((name.match(/\p{L}/gu) || []).length < 2 || !/^\p{L}[\p{L}\p{M}'’-]*(?: \p{L}[\p{L}\p{M}'’-]*)*$/u.test(name)) {
+      nameInput.setCustomValidity("Nhập tên có ít nhất 2 chữ cái, ví dụ Tú hoặc An.");
+      nameInput.reportValidity();
+      return;
+    }
+    if (isCurrentMock()) { state.active.playerName = name; save(); show("quiz"); }
+    else void startRound(state.mockPaper.ids.slice(), "exam", "mock", undefined, name);
   });
   setupGroupForm();
   const form = app.querySelector("#setup-form");
@@ -991,6 +1052,7 @@ async function submitRound() {
     mode: active.mode,
     kind: active.kind,
     groupSize: active.groupSize,
+    playerName: active.playerName,
     optionOrders: active.optionOrders,
     ids: active.ids,
     answers: active.answers
@@ -1077,6 +1139,7 @@ function renderResults() {
         </div>
       </div>
     </section>
+    ${attempt.playerName && mockIndex >= 0 ? '<p id="rank-result" role="status"></p>' : ""}
     <section class="card" aria-labelledby="review-title">
       <h2 id="review-title">Xem lại đáp án</h2>
       <div class="filters" role="group" aria-label="Lọc câu hỏi">
@@ -1085,6 +1148,8 @@ function renderResults() {
       <div class="review-list" id="result-list"></div>
     </section>
   </div>`;
+  const rankStatus = app.querySelector("#rank-result");
+  if (rankStatus) void publishMockScore(attempt, mockNumber, rankStatus);
   app.querySelector("#change-finished-mock")?.addEventListener("click", () => {
     changeMockPaper(mockNumber);
     show("home");
